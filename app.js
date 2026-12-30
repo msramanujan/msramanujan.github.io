@@ -1,0 +1,306 @@
+(function () {
+  const data = window.SITE_DATA;
+  if (!data) return;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function safeLink(label, url, className) {
+    const a = el("a", className, label);
+    a.href = url;
+    if (/^https?:\/\//.test(url)) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    return a;
+  }
+
+  // Header & profile
+  document.title =
+    data.profile.name +
+    (data.profile.publishingName ? " (" + data.profile.publishingName + ")" : "");
+  document.getElementById("profile-name").textContent = data.profile.name;
+  document.getElementById("profile-title").textContent = data.profile.title;
+  document.getElementById("profile-affiliation").innerHTML =
+    data.profile.affiliationHtml;
+
+  const photo = document.getElementById("profile-photo");
+  if (data.profile.photo) {
+    photo.src = data.profile.photo;
+    photo.alt = data.profile.photoAlt || data.profile.name;
+    photo.onerror = function () {
+      photo.parentElement.style.display = "none";
+    };
+  } else {
+    photo.parentElement.style.display = "none";
+  }
+
+  const linksContainer = document.getElementById("profile-links");
+  (data.profile.links || []).forEach(function (link) {
+    linksContainer.appendChild(safeLink(link.label, link.url, "pill-link"));
+  });
+
+  // About
+  const aboutContainer = document.getElementById("about-content");
+  (data.about || []).forEach(function (html) {
+    const p = document.createElement("p");
+    p.innerHTML = html;
+    aboutContainer.appendChild(p);
+  });
+
+  // Contact
+  const contactContainer = document.getElementById("contact-content");
+  const contact = data.contact;
+  if (contact) {
+    const title = el("strong", "", "Contact");
+    contactContainer.appendChild(title);
+    const lines = el("div", "contact-lines");
+    if (contact.office) lines.appendChild(el("span", "", contact.office));
+    if (contact.phone) lines.appendChild(el("span", "", "Tel: " + contact.phone));
+    if (contact.email) {
+      const wrap = document.createElement("span");
+      wrap.appendChild(document.createTextNode("Email: "));
+      wrap.appendChild(safeLink(contact.email, "mailto:" + contact.email));
+      lines.appendChild(wrap);
+    }
+    contactContainer.appendChild(lines);
+  } else {
+    contactContainer.style.display = "none";
+  }
+
+  // Publications + filter buttons + search
+  const pubNote = document.getElementById("pub-note");
+  const pubFilters = document.getElementById("pub-filters");
+  const pubSearch = document.getElementById("pub-search");
+  const pubList = document.getElementById("publications-list");
+  const pubs = data.publications || [];
+  const types = ["All"].concat(
+    Array.from(
+      new Set(
+        pubs
+          .map(function (p) {
+            return p.type;
+          })
+          .filter(Boolean)
+      )
+    )
+  );
+  let activeType = "All";
+  let searchQuery = "";
+
+  function renderPublications() {
+    pubList.innerHTML = "";
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = pubs.filter(function (p) {
+      if (activeType !== "All" && p.type !== activeType) return false;
+      if (!q) return true;
+      const haystack = [
+        p.id || "",
+        p.title || "",
+        (p.titleHtml || "").replace(/<[^>]+>/g, ""),
+        p.authors || "",
+        p.venue || "",
+        p.year || "",
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.indexOf(q) !== -1;
+    });
+
+    if (pubNote) {
+      const countText =
+        "Showing " +
+        filtered.length +
+        " of " +
+        pubs.length +
+        " publication" +
+        (pubs.length === 1 ? "" : "s");
+      pubNote.innerHTML = data.publicationsNoteHtml
+        ? countText + " · " + data.publicationsNoteHtml
+        : countText;
+    }
+
+    if (!filtered.length) {
+      pubList.appendChild(el("p", "section-note", "No matching publications found."));
+      return;
+    }
+
+    // Group by year while preserving order
+    const groups = [];
+    const seen = new Map();
+    filtered.forEach(function (pub) {
+      const y = pub.year || "Other";
+      if (!seen.has(y)) {
+        const arr = [];
+        seen.set(y, arr);
+        groups.push({ year: y, items: arr });
+      }
+      seen.get(y).push(pub);
+    });
+
+    groups.forEach(function (group) {
+      const section = el("div", "year-group");
+      section.appendChild(el("h3", "year-heading", group.year));
+
+      group.items.forEach(function (pub) {
+        const card = el("article", "pub-item");
+
+        const top = el("div", "pub-top");
+        const title = el("h4", "pub-title");
+        if (pub.id) {
+          title.appendChild(el("span", "pub-id", "[" + pub.id + "]"));
+        }
+        if (pub.titleHtml) {
+          const span = document.createElement("span");
+          span.innerHTML = pub.titleHtml;
+          title.appendChild(span);
+        } else {
+          title.appendChild(document.createTextNode(pub.title));
+        }
+        top.appendChild(title);
+        if (pub.type) {
+          top.appendChild(
+            el("span", "badge badge-" + pub.type.toLowerCase(), pub.type)
+          );
+        }
+        card.appendChild(top);
+
+        if (pub.authors) {
+          card.appendChild(el("p", "pub-authors", pub.authors));
+        }
+
+        if (pub.venue) {
+          card.appendChild(el("p", "pub-venue", pub.venue));
+        }
+
+        if (pub.description) {
+          const details = el("details", "pub-details");
+          details.appendChild(el("summary", "", "Summary"));
+          details.appendChild(el("p", "", pub.description));
+          card.appendChild(details);
+        }
+
+        if (pub.links && pub.links.length) {
+          const linkRow = el("div", "pub-links");
+          pub.links.forEach(function (l) {
+            linkRow.appendChild(safeLink(l.label, l.url, "inline-link"));
+          });
+          card.appendChild(linkRow);
+        }
+
+        section.appendChild(card);
+      });
+
+      pubList.appendChild(section);
+    });
+  }
+
+  if (types.length > 1) {
+    types.forEach(function (type) {
+      const btn = el(
+        "button",
+        "filter-btn" + (type === activeType ? " active" : ""),
+        type
+      );
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        activeType = type;
+        Array.from(pubFilters.querySelectorAll(".filter-btn")).forEach(
+          function (b) {
+            b.classList.toggle("active", b.textContent === activeType);
+          }
+        );
+        renderPublications();
+      });
+      pubFilters.appendChild(btn);
+    });
+  }
+
+  if (pubSearch) {
+    pubSearch.addEventListener("input", function (e) {
+      searchQuery = e.target.value;
+      renderPublications();
+    });
+  }
+
+  renderPublications();
+
+  // Supervisions
+  const supContainer = document.getElementById("supervisions-list");
+  function renderGroup(heading, people) {
+    if (!people || !people.length) return;
+    const col = el("div", "sup-group");
+    col.appendChild(el("h3", "sub-heading", heading));
+    const list = el("ul", "sup-list");
+    people.forEach(function (person) {
+      const li = el("li", "sup-item");
+      const head = el("div", "sup-head");
+      head.appendChild(el("strong", "", person.name));
+      head.appendChild(
+        el(
+          "span",
+          "sup-meta",
+          [person.role, person.period].filter(Boolean).join(" · ")
+        )
+      );
+      li.appendChild(head);
+      if (person.details) {
+        li.appendChild(el("p", "sup-details", person.details));
+      }
+      list.appendChild(li);
+    });
+    col.appendChild(list);
+    supContainer.appendChild(col);
+  }
+  renderGroup("Current", data.supervisions && data.supervisions.current);
+  renderGroup("Former", data.supervisions && data.supervisions.alumni);
+
+  // Talks
+  const talksList = document.getElementById("talks-list");
+  (data.talks || []).forEach(function (talk) {
+    const row = el("article", "row-item");
+    row.appendChild(el("div", "row-date", talk.date || ""));
+    const body = el("div", "row-body");
+    body.appendChild(el("h3", "row-title", talk.title));
+    const meta = [talk.event, talk.location].filter(Boolean).join(" · ");
+    if (meta) body.appendChild(el("p", "row-meta", meta));
+    row.appendChild(body);
+    talksList.appendChild(row);
+  });
+
+  // Service
+  const serviceContainer = document.getElementById("service-content");
+  (data.serviceHtml || []).forEach(function (html) {
+    const p = document.createElement("p");
+    p.innerHTML = html;
+    serviceContainer.appendChild(p);
+  });
+
+  // Events
+  const eventsList = document.getElementById("events-list");
+  (data.events || []).forEach(function (ev) {
+    const row = el("article", "row-item");
+    row.appendChild(el("div", "row-date", ev.period || ""));
+    const body = el("div", "row-body");
+    const heading = el("h3", "row-title");
+    if (ev.url) {
+      heading.appendChild(safeLink(ev.title, ev.url));
+    } else {
+      heading.textContent = ev.title;
+    }
+    body.appendChild(heading);
+    if (ev.role) body.appendChild(el("p", "row-meta", ev.role));
+    row.appendChild(body);
+    eventsList.appendChild(row);
+  });
+
+  // Footer
+  const footer = document.getElementById("footer-text");
+  footer.textContent =
+    data.profile.name +
+    (data.lastUpdated ? " · Last updated " + data.lastUpdated : "");
+})();
