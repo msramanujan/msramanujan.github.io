@@ -87,7 +87,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C76",
       title: "Packing Short Cycles",
       type: "Conference",
       venue: "SODA 2025",
@@ -114,7 +113,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C75",
       title: "Meta-theorems for Parameterized Streaming Algorithms",
       type: "Conference",
       venue: "SODA 2024",
@@ -125,7 +123,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C74",
       title: "Parameterized Algorithms for Coordinated Motion Planning: Minimizing Energy",
       type: "Conference",
       venue: "ICALP 2024",
@@ -134,7 +131,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C73",
       title: "Exponential-time Approximation Schemes via Compression",
       type: "Conference",
       venue: "ITCS 2024",
@@ -145,7 +141,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C72",
       title: "Decremental Sensitivity Oracles for Covering and Packing Minors",
       type: "Conference",
       venue: "STACS 2024",
@@ -156,7 +151,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C71",
       title: "An Exercise in Tournament Design: When Some Matches Must Be Scheduled",
       type: "Conference",
       venue: "AAAI 2024",
@@ -167,7 +161,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C70",
       title: "On the Parameterized Complexity of Eulerian Strong Component Arc Deletion",
       type: "Conference",
       venue: "IPEC 2024",
@@ -176,7 +169,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C69",
       title: "On Controlling Knockout Tournaments Without Perfect Information",
       type: "Conference",
       venue: "IPEC 2024",
@@ -187,7 +179,6 @@ window.SITE_DATA = {
 
     // ── 2023 ────────────────────────────────────────────────────────────────
     {
-      id: "C68",
       title: "FPT Approximations for Packing and Covering Problems Parameterized by Elimination Distance and Even Less",
       type: "Conference",
       venue: "FSTTCS 2023",
@@ -196,7 +187,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C67",
       title: "Approximately Interpolating between Uniformly and Non-uniformly Polynomial Kernels",
       type: "Conference",
       venue: "FSTTCS 2023",
@@ -205,16 +195,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C66",
-      title: "Finding a Highly Connected Steiner Subgraph and its Applications",
-      type: "Conference",
-      venue: "MFCS 2023",
-      year: "2023",
-      authors: "Eduard Eiben, Diptapriyo Majumdar, M. S. Ramanujan",
-      links: [],
-    },
-    {
-      id: "C65",
       title: "Identifying and Eliminating Majority Illusion in Social Networks",
       type: "Conference",
       venue: "AAAI 2023",
@@ -225,7 +205,6 @@ window.SITE_DATA = {
 
     // ── 2022 ────────────────────────────────────────────────────────────────
     {
-      id: "C64",
       title: "Backdoors on Nowhere Dense SAT",
       type: "Conference",
       venue: "ICALP 2022",
@@ -236,7 +215,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C63",
       title: "An Exact Algorithm for Knot-Free Vertex Deletion",
       type: "Conference",
       venue: "MFCS 2022",
@@ -245,7 +223,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C62",
       title: "On the Lossy Kernelization for Connected Treedepth Deletion Set",
       type: "Conference",
       venue: "WG 2022",
@@ -254,7 +231,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C61",
       title: "Equilibrium Computation for Knockout Tournaments Played by Groups",
       type: "Conference",
       venue: "AAMAS 2022",
@@ -263,7 +239,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C60",
       title: "Deleting, Eliminating and Decomposing to Hereditary Classes Are All FPT-equivalent",
       type: "Conference",
       venue: "SODA 2022",
@@ -276,7 +251,6 @@ window.SITE_DATA = {
 
     // ── 2021 ────────────────────────────────────────────────────────────────
     {
-      id: "C59",
       title: "On Approximate Compressions for Connected Minor-Hitting Sets",
       type: "Conference",
       venue: "ESA 2021",
@@ -287,7 +261,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C58",
       title: "An FPT Algorithm for Elimination Distance to Bounded Degree Graphs",
       type: "Conference",
       venue: "STACS 2021",
@@ -300,7 +273,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C57",
       title: "FPT-approximation for FPT problems",
       type: "Conference",
       venue: "SODA 2021",
@@ -311,7 +283,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C56",
       title: "A Hotelling-Downs Framework for Party Nominees",
       type: "Conference",
       venue: "AAMAS 2021",
@@ -324,7 +295,6 @@ window.SITE_DATA = {
 
     // ── 2020 ────────────────────────────────────────────────────────────────
     {
-      id: "J24",
       title: "A New Perspective on FO Model Checking of Dense Graph Classes",
       type: "Journal",
       venue: "ACM Trans. Comput. Log. 21(4): 28:1–28:23",
@@ -335,7 +305,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "J23",
       title: "Faster Graph Bipartization",
       type: "Journal",
       venue: "J. Comput. Syst. Sci. 109: 45–55",
@@ -348,7 +317,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "J22",
       title: "A Characterization of König-Egerváry graphs with Extendable Vertex Covers",
       type: "Journal",
       venue: "Information Processing Letters, Vol. 161",
@@ -359,7 +327,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "J21",
       title: "On the Approximate Compressibility of Connected Vertex Cover",
       type: "Journal",
       venue: "Algorithmica 82(10): 2902–2926",
@@ -370,7 +337,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "J20",
       title: "Alternative parameterizations of Metric Dimension",
       type: "Journal",
       venue: "Theor. Comput. Sci. 806: 133–143",
@@ -381,7 +347,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C55",
       title: "Parameterized Complexity and Approximability of Directed Odd Cycle Transversal",
       type: "Conference",
       venue: "SODA 2020",
@@ -392,7 +357,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C54",
       title: "On the Complexity of Recovering Incidence Matrices",
       type: "Conference",
       venue: "ESA 2020",
@@ -406,7 +370,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C53",
       title: "On the Parameterized Complexity of Clique Elimination Distance",
       type: "Conference",
       venue: "IPEC 2020",
@@ -420,7 +383,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C52",
       title: "On the Parameterized Complexity of Deletion to H-free Strong Components",
       type: "Conference",
       venue: "MFCS 2020",
@@ -436,7 +398,6 @@ window.SITE_DATA = {
 
     // ── 2019 ────────────────────────────────────────────────────────────────
     {
-      id: "J19",
       title: "On Approximate Preprocessing for Domination and Hitting Subgraphs with Connected Deletion Sets",
       type: "Journal",
       venue: "J. Comput. Syst. Sci.",
@@ -447,7 +408,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "J18",
       title: "On the Complexity Landscape of Connected f-factor Problems",
       type: "Journal",
       venue: "Algorithmica 81(6): 2606–2632",
@@ -458,7 +418,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C51",
       title: "An Approximate Kernel for Connected Feedback Vertex Set",
       type: "Conference",
       venue: "ESA 2019",
@@ -471,7 +430,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C50",
       title: "On Succinct Encodings for the Tournament Fixing Problem",
       type: "Conference",
       venue: "IJCAI 2019",
@@ -486,7 +444,6 @@ window.SITE_DATA = {
 
     // ── 2018 ────────────────────────────────────────────────────────────────
     {
-      id: "J17",
       title: "Linear Representation of Transversal Matroids and Gammoids parameterized by rank",
       type: "Journal",
       venue: "Theoretical Computer Science",
@@ -497,7 +454,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "J16",
       title: "Path-Contractions, Edge Deletions and Connectivity Preservation",
       type: "Journal",
       venue: "J. Comput. Syst. Sci.",
@@ -508,7 +464,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "J15",
       title: "Backdoors for Linear Temporal Logic",
       type: "Journal",
       venue: "Algorithmica",
@@ -519,7 +474,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "J14",
       title: "On the Kernelization Complexity of String Problems",
       type: "Journal",
       venue: "Theoretical Computer Science, Vol. 730, pp. 21–31",
@@ -530,7 +484,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "J13",
       title: "Reconfiguration on Sparse Graph Classes",
       type: "Journal",
       venue: "J. Comput. Syst. Sci., Vol. 95, pp. 122–131",
@@ -539,7 +492,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "J12",
       title: "Linear Time Parameterized Algorithms for Subset Feedback Vertex Set",
       type: "Journal",
       venue: "ACM Trans. Algorithms 14(1): 7:1–7:37",
@@ -550,7 +502,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C49",
       title: "On the Optimality of Pseudo-polynomial Algorithms for Integer Programming",
       type: "Conference",
       venue: "ESA 2018",
@@ -561,7 +512,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C48",
       title: "Reducing CMSO Model Checking to Highly Connected Graphs",
       type: "Conference",
       venue: "ICALP 2018",
@@ -572,7 +522,6 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C47",
       title: "When Recursion is Better than Iteration: A Linear Time Algorithm for Acyclicity with Few Error Vertices",
       type: "Conference",
       venue: "SODA 2018",
@@ -583,7 +532,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C46",
       title: "Parameterized Algorithms for Survivable Network Design with Uniform Demands",
       type: "Conference",
       venue: "SODA 2018",
@@ -594,7 +542,6 @@ window.SITE_DATA = {
 
     // ── 2017 ────────────────────────────────────────────────────────────────
     {
-      id: "J11",
       title: "Linear-Time Parameterized Algorithms via Skew-Symmetric Multicuts",
       type: "Journal",
       venue: "ACM Trans. Algorithms 13(4): 46:1–46:25",
@@ -605,7 +552,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "J10",
       title: "Parameterized Complexity of Directed Steiner Tree on Sparse Graphs",
       type: "Journal",
       venue: "SIAM J. Discrete Math. 31(2): 1294–1327",
@@ -614,7 +560,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "J9",
       title: "Hitting (Selected) Odd Cycles",
       type: "Journal",
       venue: "SIAM J. Discrete Math. 31(3): 1581–1615",
@@ -623,7 +568,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "J8",
       title: "Discovering Archipelagos of Tractability for Constraint Satisfaction and Counting",
       type: "Journal",
       venue: "ACM Trans. Algorithms 13(2): 29:1–29:32",
@@ -632,7 +576,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "J7",
       title: "Faster exact algorithms for some terminal set problems",
       type: "Journal",
       venue: "J. Comput. Syst. Sci., Vol. 88, pp. 195–207",
@@ -641,7 +584,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "J6",
       title: "Metric Dimension of Bounded Tree-length Graphs",
       type: "Journal",
       venue: "SIAM J. Discrete Math. 31(2): 1217–1243",
@@ -650,7 +592,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C45",
       title: "On Structural Parameterizations of the Edge Disjoint Paths Problem",
       type: "Conference",
       venue: "ISAAC 2017",
@@ -659,7 +600,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C44",
       title: "Lossy Kernels for Hitting Subgraphs",
       type: "Conference",
       venue: "MFCS 2017",
@@ -668,7 +608,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C43",
       title: "Towards a Polynomial Kernel for Directed Feedback Vertex Set",
       type: "Conference",
       venue: "MFCS 2017",
@@ -677,7 +616,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C42",
       title: "On the Parameterized Complexity of Simultaneous Deletion Problems",
       type: "Conference",
       venue: "FSTTCS 2017",
@@ -686,7 +624,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C41",
       title: "A Linear-Time Parameterized Algorithm for Node Unique Label Cover",
       type: "Conference",
       venue: "ESA 2017",
@@ -695,7 +632,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C40",
       title: "Rigging Nearly Acyclic Tournaments Is Fixed-Parameter Tractable",
       type: "Conference",
       venue: "AAAI 2017",
@@ -704,7 +640,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C39",
       title: "Lossy kernelization",
       type: "Conference",
       venue: "STOC 2017",
@@ -713,7 +648,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C38",
       title: "Combining Treewidth and Backdoors for CSP",
       type: "Conference",
       venue: "STACS 2017",
@@ -722,7 +656,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C37",
       title: "Backdoor Treewidth for SAT",
       type: "Conference",
       venue: "SAT 2017",
@@ -731,7 +664,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C36",
       title: "Path-Contractions, Edge Deletions and Connectivity Preservation",
       type: "Conference",
       venue: "ESA 2017",
@@ -740,7 +672,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C35",
       title: "Going Beyond Primal Treewidth for (M)ILP",
       type: "Conference",
       venue: "AAAI 2017",
@@ -749,7 +680,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C34",
       title: "Saving Critical Nodes with Firefighters is FPT",
       type: "Conference",
       venue: "ICALP 2017",
@@ -758,7 +688,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C33",
       title: "Linear Representation of Transversal Matroids and Gammoids parameterized by rank",
       type: "Conference",
       venue: "COCOON 2017",
@@ -769,7 +698,6 @@ window.SITE_DATA = {
 
     // ── 2016 ────────────────────────────────────────────────────────────────
     {
-      id: "J5",
       title: "Backdoors to q-Horn",
       type: "Journal",
       venue: "Algorithmica 74(1): 540–557",
@@ -778,7 +706,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "J4",
       title: "Partially Polynomial Kernels for Set Cover and Test Cover",
       type: "Journal",
       venue: "SIAM J. Discrete Math. 30(3): 1401–1423",
@@ -787,7 +714,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C32",
       title: "A Faster Parameterized Algorithm for Group Feedback Edge Set",
       type: "Conference",
       venue: "WG 2016",
@@ -796,7 +722,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C31",
       title: "A Parameterized Algorithm for Mixed-Cut",
       type: "Conference",
       venue: "LATIN 2016",
@@ -805,7 +730,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C30",
       title: "Strong Parameterized Deletion: Bipartite Graphs",
       type: "Conference",
       venue: "FSTTCS 2016",
@@ -814,7 +738,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C29",
       title: "Backdoors for Linear Temporal Logic",
       type: "Conference",
       venue: "IPEC 2016",
@@ -823,7 +746,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C28",
       title: "Backdoors to Tractable Valued CSP",
       type: "Conference",
       venue: "CP 2016",
@@ -832,7 +754,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C27",
       title: "Discovering Archipelagos of Tractability for Constraint Satisfaction and Counting",
       type: "Conference",
       venue: "SODA 2016",
@@ -841,7 +762,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C26",
       title: "A New Perspective on FO Model Checking of Dense Graph Classes",
       type: "Conference",
       venue: "LICS 2016",
@@ -850,7 +770,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C25",
       title: "On the Complexity Landscape of Connected f-factor Problems",
       type: "Conference",
       venue: "MFCS 2016",
@@ -861,7 +780,6 @@ window.SITE_DATA = {
 
     // ── 2015 ────────────────────────────────────────────────────────────────
     {
-      id: "J3",
       title: "Faster Parameterized Algorithms for Deletion to Split Graphs",
       type: "Journal",
       venue: "Algorithmica 71(4): 989–1006",
@@ -870,7 +788,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C24",
       title: "On the Parameterized Complexity of Girth and Connectivity Problems on Linear Matroids",
       type: "Conference",
       venue: "WADS 2015",
@@ -879,7 +796,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C23",
       title: "Linear Time Parameterized Algorithms for Subset Feedback Vertex Set",
       type: "Conference",
       venue: "ICALP 2015",
@@ -888,7 +804,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C22",
       title: "Reconfiguration on Sparse Graphs",
       type: "Conference",
       venue: "WADS 2015",
@@ -897,7 +812,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C21",
       title: "FO Model Checking on Posets of Bounded Width",
       type: "Conference",
       venue: "FOCS 2015",
@@ -906,7 +820,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C20",
       title: "Solving d-SAT via Backdoors to Small Treewidth",
       type: "Conference",
       venue: "SODA 2015",
@@ -915,7 +828,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C19",
       title: "Metric Dimension of Bounded Width Graphs",
       type: "Conference",
       venue: "MFCS 2015",
@@ -926,7 +838,6 @@ window.SITE_DATA = {
 
     // ── 2014 ────────────────────────────────────────────────────────────────
     {
-      id: "J2",
       title: "Faster Parameterized Algorithms Using Linear Programming",
       type: "Journal",
       venue: "ACM Trans. Algorithms 11(2): 15:1–15:31",
@@ -937,17 +848,15 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C18",
       title: "Linear Time Parameterized Algorithms via Skew-Symmetric Multicuts",
       type: "Conference",
       venue: "SODA 2014",
       year: "2014",
       authors: "M. S. Ramanujan, Saket Saurabh",
-      description: "Journal version: [J11].",
+      description: "Journal version: ACM Trans. Algorithms (2017).",
       links: [],
     },
     {
-      id: "C17",
       title: "Vertex Exponential Algorithms for Connected f-Factors",
       type: "Conference",
       venue: "FSTTCS 2014",
@@ -960,17 +869,15 @@ window.SITE_DATA = {
       ],
     },
     {
-      id: "C16",
       title: "Parameterized Approximations via d-Skew-Symmetric Multicut",
       type: "Conference",
       venue: "MFCS 2014",
       year: "2014",
       authors: "Sudeshna Kolay, Pranabendu Misra, M. S. Ramanujan, Saket Saurabh",
-      description: "Journal version: [J23].",
+      description: "Journal version: J. Comput. Syst. Sci. (2020).",
       links: [],
     },
     {
-      id: "C15",
       title: "On the Kernelization Complexity of String Problems",
       type: "Conference",
       venue: "COCOON 2014",
@@ -979,7 +886,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C14",
       title: "Parameterized Algorithms to Preserve Connectivity",
       type: "Conference",
       venue: "ICALP 2014",
@@ -990,7 +896,6 @@ window.SITE_DATA = {
 
     // ── 2013 ────────────────────────────────────────────────────────────────
     {
-      id: "J1",
       title: "A Polynomial Kernel for Feedback Arc Set on Bipartite Tournaments",
       type: "Journal",
       venue: "Theory Comput. Syst. 53(4): 609–620",
@@ -999,7 +904,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C13",
       title: "Hardness of r-dominating set on Graphs of Diameter (r + 1)",
       type: "Conference",
       venue: "IPEC 2013",
@@ -1008,7 +912,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C12",
       title: "Parameterized Complexity of Directed Steiner Tree on Sparse Graphs",
       type: "Conference",
       venue: "ESA 2013",
@@ -1017,7 +920,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C11",
       title: "Backdoors to q-Horn",
       type: "Conference",
       venue: "STACS 2013",
@@ -1026,7 +928,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C10",
       title: "Fixed-Parameter Tractability of Workflow Satisfiability in the Presence of Seniority Constraints",
       type: "Conference",
       venue: "FAW-AAIM 2013",
@@ -1035,7 +936,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C9",
       title: "Faster Exact Algorithms for Some Terminal Set Problems",
       type: "Conference",
       venue: "IPEC 2013",
@@ -1044,7 +944,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C8",
       title: "Partially Polynomial Kernels for Set Cover and Test Cover",
       type: "Conference",
       venue: "FSTTCS 2013",
@@ -1055,7 +954,6 @@ window.SITE_DATA = {
 
     // ── 2012 ────────────────────────────────────────────────────────────────
     {
-      id: "C7",
       title: "LP can be a cure for Parameterized Problems",
       type: "Conference",
       venue: "STACS 2012",
@@ -1064,7 +962,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C6",
       title: "Parameterized Algorithms for Even Cycle Transversal",
       type: "Conference",
       venue: "WG 2012",
@@ -1073,7 +970,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C5",
       title: "Parameterized Tractability of Multiway Cut with Parity Constraints",
       type: "Conference",
       venue: "ICALP 2012",
@@ -1082,7 +978,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C4",
       title: "Faster Parameterized Algorithms for Deletion to Split Graphs",
       type: "Conference",
       venue: "SWAT 2012",
@@ -1095,7 +990,6 @@ window.SITE_DATA = {
 
     // ── 2011 ────────────────────────────────────────────────────────────────
     {
-      id: "C3",
       title: "Paths, Flowers and Vertex Cover",
       type: "Conference",
       venue: "ESA 2011",
@@ -1104,7 +998,6 @@ window.SITE_DATA = {
       links: [],
     },
     {
-      id: "C2",
       title: "A Polynomial Kernel for Feedback Arc Set on Bipartite Tournaments",
       type: "Conference",
       venue: "ISAAC 2011",
@@ -1115,7 +1008,6 @@ window.SITE_DATA = {
 
     // ── 2010 ────────────────────────────────────────────────────────────────
     {
-      id: "C1",
       title: "On the Kernelization Complexity of Colorful Motifs",
       type: "Conference",
       venue: "IPEC 2010",
