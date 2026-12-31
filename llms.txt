@@ -3,6 +3,9 @@
 > Associate Professor, Department of Computer Science, University of Warwick.
 > Homepage: https://msramanujan.github.io/
 > DBLP: https://dblp.uni-trier.de/pers/hd/r/Ramanujan:M=_S=.html
+> Google Scholar: https://scholar.google.com/citations?user=XMuyXpEAAAAJ
+> ORCID: https://orcid.org/0000-0002-2116-6048
+> Warwick Profile: https://warwick.ac.uk/fac/sci/dcs/people/ramanujan_sridharan/
 > Email: r.maadapuzhi-sridharan@warwick.ac.uk
 
 Research areas: parameterized complexity, fixed-parameter algorithms (FPT), kernelization (including lossy kernelization), approximation algorithms, graph cuts and separators, structural graph theory, constraint satisfaction (SAT/CSP/backdoors), streaming algorithms, and computational geometry.

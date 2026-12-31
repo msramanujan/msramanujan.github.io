@@ -15,9 +15,9 @@ window.SITE_DATA = {
     links: [
       { label: "Email", url: "mailto:r.maadapuzhi-sridharan@warwick.ac.uk" },
       { label: "DBLP", url: "https://dblp.uni-trier.de/pers/hd/r/Ramanujan:M=_S=.html" },
-      // { label: "Google Scholar", url: "https://scholar.google.com/..." },
-      // { label: "ORCID", url: "https://orcid.org/..." },
-      { label: "Warwick DCS", url: "https://warwick.ac.uk/fac/sci/dcs/" },
+      { label: "Google Scholar", url: "https://scholar.google.com/citations?user=XMuyXpEAAAAJ" },
+      { label: "ORCID", url: "https://orcid.org/0000-0002-2116-6048" },
+      { label: "Warwick Profile", url: "https://warwick.ac.uk/fac/sci/dcs/people/ramanujan_sridharan/" },
       { label: "DIMAP", url: "https://warwick.ac.uk/fac/cross_fac/dimap/" },
       { label: "DIMAP Seminar", url: "https://warwick.ac.uk/fac/cross_fac/dimap/seminars" },
     ],

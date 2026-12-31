@@ -250,6 +250,12 @@ const footerText =
 
 // JSON-LD graph: Person + ScholarlyArticle entries for manuscripts & recent (2026+) papers
 const dblpLink = (data.profile.links || []).find((l) => l.label === "DBLP");
+const scholarLink = (data.profile.links || []).find((l) => l.label === "Google Scholar");
+const orcidLink = (data.profile.links || []).find((l) => l.label === "ORCID");
+const warwickLink = (data.profile.links || []).find((l) => l.label === "Warwick Profile");
+const sameAsLinks = [dblpLink, scholarLink, orcidLink, warwickLink]
+  .filter(Boolean)
+  .map((l) => l.url);
 const personSchema = {
   "@type": "Person",
   "@id": "https://msramanujan.github.io/#person",
@@ -264,7 +270,7 @@ const personSchema = {
     name: "Department of Computer Science, University of Warwick",
     url: "https://warwick.ac.uk/fac/sci/dcs/",
   },
-  sameAs: dblpLink ? [dblpLink.url] : undefined,
+  sameAs: sameAsLinks.length ? sameAsLinks : undefined,
 };
 
 const articleNodes = [];
@@ -460,6 +466,9 @@ const llmsLines = [
   `> ${data.profile.title}, Department of Computer Science, University of Warwick.`,
   `> Homepage: https://msramanujan.github.io/`,
   `> DBLP: ${dblpLink ? dblpLink.url : ""}`,
+  scholarLink ? `> Google Scholar: ${scholarLink.url}` : "",
+  orcidLink ? `> ORCID: ${orcidLink.url}` : "",
+  warwickLink ? `> Warwick Profile: ${warwickLink.url}` : "",
   data.contact && data.contact.email ? `> Email: ${data.contact.email}` : "",
   "",
   "Research areas: parameterized complexity, fixed-parameter algorithms (FPT), kernelization (including lossy kernelization), approximation algorithms, graph cuts and separators, structural graph theory, constraint satisfaction (SAT/CSP/backdoors), streaming algorithms, and computational geometry.",
