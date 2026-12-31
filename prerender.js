@@ -1,7 +1,15 @@
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
 const root = __dirname;
+function assetVersion(file) {
+  const bytes = fs.readFileSync(path.join(root, file));
+  return crypto.createHash("sha256").update(bytes).digest("hex").slice(0, 8);
+}
+const cssV = assetVersion("styles.css");
+const contentV = assetVersion("content.js");
+const appV = assetVersion("app.js");
 const contentCode = fs.readFileSync(path.join(root, "content.js"), "utf8");
 const sandboxWindow = {};
 new Function("window", contentCode)(sandboxWindow);
@@ -214,7 +222,7 @@ const html = `<!DOCTYPE html>
   <meta property="og:url" content="https://msramanujan.github.io/" />
   <meta property="og:image" content="https://msramanujan.github.io/${esc(data.profile.photo)}" />
   <script type="application/ld+json">${JSON.stringify(personSchema)}</script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=${cssV}" />
 </head>
 <body>
   <div class="page">
@@ -314,8 +322,8 @@ const html = `<!DOCTYPE html>
     </footer>
   </div>
 
-  <script src="content.js"></script>
-  <script src="app.js"></script>
+  <script src="content.js?v=${contentV}"></script>
+  <script src="app.js?v=${appV}"></script>
 </body>
 </html>
 `;
