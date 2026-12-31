@@ -33,7 +33,7 @@ window.SITE_DATA = {
   highlights: [
     {
       label: "DFVS · Upper bound",
-      title: "Directed Feedback Vertex Set breaks the k! barrier",
+      title: "Directed Feedback Vertex Set below the k! barrier",
       resultHtml: "2<sup>O(k(1 + log* k))</sup>(n + m) time, polynomial space using elementary separators.",
       link: { label: "arXiv:2612.23251", url: "https://arxiv.org/abs/2612.23251v1" },
     },
@@ -54,18 +54,6 @@ window.SITE_DATA = {
       title: "Important cuts with logical constraints",
       resultHtml: "Boundedness and meta-theorem for constrained maximal source sides in Eulerian digraphs.",
       link: { label: "arXiv:2611.19368", url: "https://arxiv.org/abs/2611.19368" },
-    },
-  ],
-
-  openProblems: [
-    {
-      textHtml: "<strong>Single-exponential DFVS:</strong> Can the 2<sup>O(k(1 + log* k))</sup>(n + m) running time for Directed Feedback Vertex Set (<a href=\"https://arxiv.org/abs/2612.23251v1\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2612.23251</a>) be improved to single-exponential 2<sup>O(k)</sup>(n + m)?",
-    },
-    {
-      textHtml: "<strong>Directed disjoint shortest paths:</strong> Can the n<sup>O(k log k)</sup> sketch for k terminal pairs (<a href=\"https://arxiv.org/abs/2611.36548\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2611.36548</a>) be improved to XP with a linear exponent n<sup>O(k)</sup>, or FPT?",
-    },
-    {
-      textHtml: "<strong>Euclidean edge-reweighting:</strong> What is the optimal dependence on k for making a shortest-path metric Euclidean by reweighting at most k edges (<a href=\"https://arxiv.org/abs/2611.37591\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2611.37591</a>)?",
     },
   ],
 

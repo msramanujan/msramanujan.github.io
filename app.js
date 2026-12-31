@@ -216,17 +216,6 @@
     });
   }
 
-  // Open Problems
-  const opContainer = document.getElementById("open-problems-list");
-  if (opContainer && data.openProblems && data.openProblems.length) {
-    opContainer.innerHTML = "";
-    data.openProblems.forEach(function (op) {
-      const li = document.createElement("li");
-      li.innerHTML = op.textHtml;
-      opContainer.appendChild(li);
-    });
-  }
-
   // Publications + type filters + topic chips + search + collapsible earlier years
   const pubNote = document.getElementById("pub-note");
   const pubFilters = document.getElementById("pub-filters");

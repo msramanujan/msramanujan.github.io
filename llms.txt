@@ -7,9 +7,9 @@
 
 Research areas: parameterized complexity, fixed-parameter algorithms (FPT), kernelization (including lossy kernelization), approximation algorithms, graph cuts and separators, structural graph theory, constraint satisfaction (SAT/CSP/backdoors), streaming algorithms, and computational geometry.
 
-## Selected Highlights / Resolved Problems
+## Recent Highlights / Resolved Problems
 
-- **Directed Feedback Vertex Set breaks the k! barrier** — 2^(O(k(1 + log* k)))(n + m) time, polynomial space using elementary separators. (arXiv:2612.23251: https://arxiv.org/abs/2612.23251v1)
+- **Directed Feedback Vertex Set below the k! barrier** — 2^(O(k(1 + log* k)))(n + m) time, polynomial space using elementary separators. (arXiv:2612.23251: https://arxiv.org/abs/2612.23251v1)
 - **Directed Feedback Vertex Set has no polynomial kernel** — WK[1]-hard; no polynomial compression unless NP ⊆ coNP/poly, even on bounded-degree bipartite oriented graphs. (arXiv:2612.15451: https://arxiv.org/abs/2612.15451)
 - **Augmenting to 4-vertex connectivity is FPT** — Settles the fixed-parameter tractability of 4-vertex-connectivity augmentation. (DBLP: https://dblp.org/db/conf/soda/soda2026.html#conf/soda/Carmesin026)
 - **Important cuts with logical constraints** — Boundedness and meta-theorem for constrained maximal source sides in Eulerian digraphs. (arXiv:2611.19368: https://arxiv.org/abs/2611.19368)
@@ -20,12 +20,6 @@ Research areas: parameterized complexity, fixed-parameter algorithms (FPT), kern
 - **Directed Feedback Vertex Set has No Polynomial Kernel** (Madhumita Kundu, Daniel Lokshtanov, Fahad Panolan, M. S. Ramanujan, Saket Saurabh, Meirav Zehavi · Dec 2026). In this paper, we prove that Directed Feedback Vertex Set admits no polynomial compression unless NP ⊆ coNP/poly (and no polynomial Turing kernel unless every problem in WK[1] does), even on bipartite oriented graphs of maximum total degree three with a packing of k disjoint directed cycles, an FVS of size k+1, and pathwidth at most 10k+4. This settles one of the oldest open questions in kernelization via a WK[1]-hardness reduction from Set Cover. [arXiv:2612.15451](https://arxiv.org/abs/2612.15451)
 - **How to Make Shortest-Path Metrics Euclidean by Reweighting a Few Edges** (Matthias Bentert, Fedor V. Fomin, Petr A. Golovach, M. S. Ramanujan · Nov 2026). In this paper, we show that deciding whether changing at most k edge weights makes a graph's shortest-path metric isometrically embeddable in ℝ^(d) is polynomial-time solvable for every constant k (independently of d), and W[1]-hard parameterized by k for any d ≥ 1. Our techniques also extend to any metric class characterized by polynomial tests on bounded-size distance subsets, including tree metrics, δ-hyperbolic metrics, and Manhattan-plane metrics. [arXiv:2611.37591](https://arxiv.org/abs/2611.37591)
 - **Directed disjoint shortest paths via guillotine cuts** (William Lochet, M. S. Ramanujan, Saket Saurabh · Nov 2026). In this paper, we give a simple algorithm that solves the directed disjoint shortest paths problem with k terminal pairs in n^(O(k²)) time on n-vertex digraphs. We also sketch how to improve the running time to n^(O(k log k)). [arXiv:2611.36548](https://arxiv.org/abs/2611.36548)
-
-## Open Problems from Recent Work
-
-- Single-exponential DFVS: Can the 2^(O(k(1 + log* k)))(n + m) running time for Directed Feedback Vertex Set (arXiv:2612.23251) be improved to single-exponential 2^(O(k))(n + m)?
-- Directed disjoint shortest paths: Can the n^(O(k log k)) sketch for k terminal pairs (arXiv:2611.36548) be improved to XP with a linear exponent n^(O(k)), or FPT?
-- Euclidean edge-reweighting: What is the optimal dependence on k for making a shortest-path metric Euclidean by reweighting at most k edges (arXiv:2611.37591)?
 
 ## Publications (112 total)
 

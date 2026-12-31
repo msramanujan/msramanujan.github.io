@@ -62,7 +62,7 @@ function stripTags(html) {
     .replace(/<[^>]+>/g, "");
 }
 
-// Selected Highlights
+// Recent Highlights
 const highlightsHtml = (data.highlights || [])
   .map((h) => {
     const label = h.label ? `<span class="highlight-label">${esc(h.label)}</span>` : "";
@@ -76,11 +76,6 @@ const highlightsHtml = (data.highlights || [])
           </article>`;
   })
   .join("\n          ");
-
-// Open Problems
-const openProblemsHtml = (data.openProblems || [])
-  .map((op) => `<li>${op.textHtml}</li>`)
-  .join("\n            ");
 
 // Manuscripts & Notes
 const msNote = (data.manuscripts && data.manuscripts.note) || "";
@@ -374,7 +369,7 @@ const html = `<!DOCTYPE html>
       </section>
 
       <section id="highlights" class="section">
-        <h2>Selected Highlights</h2>
+        <h2>Recent Highlights</h2>
         <div id="highlights-grid" class="highlights-grid">
           ${highlightsHtml}
         </div>
@@ -385,12 +380,6 @@ const html = `<!DOCTYPE html>
         <p class="section-note" id="manuscripts-note">${esc(msNote)}</p>
         <div id="manuscripts-list" class="manuscripts-stack">
           ${msHtml}
-        </div>
-        <div class="open-problems-box">
-          <h3>Selected Open Problems from Recent Work</h3>
-          <ul id="open-problems-list" class="open-problems-list">
-            ${openProblemsHtml}
-          </ul>
         </div>
       </section>
 
@@ -464,7 +453,7 @@ const llmsLines = [
   "",
   "Research areas: parameterized complexity, fixed-parameter algorithms (FPT), kernelization (including lossy kernelization), approximation algorithms, graph cuts and separators, structural graph theory, constraint satisfaction (SAT/CSP/backdoors), streaming algorithms, and computational geometry.",
   "",
-  "## Selected Highlights / Resolved Problems",
+  "## Recent Highlights / Resolved Problems",
   "",
 ];
 for (const h of data.highlights || []) {
@@ -476,12 +465,6 @@ for (const group of (data.manuscripts && data.manuscripts.groups) || []) {
   for (const item of group.items || []) {
     const lnk = item.links && item.links[0] ? ` [${item.links[0].label}](${item.links[0].url})` : "";
     llmsLines.push(`- **${item.title}** (${item.meta || ""}). ${stripTags(item.descriptionHtml || item.description || "")}${lnk}`);
-  }
-}
-if (data.openProblems && data.openProblems.length) {
-  llmsLines.push("", "## Open Problems from Recent Work", "");
-  for (const op of data.openProblems) {
-    llmsLines.push(`- ${stripTags(op.textHtml)}`);
   }
 }
 llmsLines.push("", `## Publications (${pubs.length} total)`, "");

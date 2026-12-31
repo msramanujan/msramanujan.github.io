@@ -278,38 +278,6 @@ a:hover {
   font-weight: 600;
 }
 
-/* Open problems box */
-.open-problems-box {
-  margin-top: 1.5rem;
-  padding: 0.95rem 1.15rem;
-  background: var(--accent-soft);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.open-problems-box h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.open-problems-list {
-  margin: 0;
-  padding-left: 1.15rem;
-  font-size: 0.9rem;
-}
-
-.open-problems-list li {
-  margin-bottom: 0.45rem;
-}
-
-.open-problems-list li:last-child {
-  margin-bottom: 0;
-}
-
 /* Copy BibTeX button */
 .copy-bib-btn {
   appearance: none;
