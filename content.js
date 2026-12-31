@@ -33,7 +33,6 @@ window.SITE_DATA = {
     'I am an associate professor in the <a href="https://warwick.ac.uk/fac/sci/dcs/">Department of Computer Science</a> at the <a href="https://warwick.ac.uk/">University of Warwick</a>. I am affiliated with the <a href="https://warwick.ac.uk/fac/sci/dcs/research/focs/">Theory and Foundations Group</a>, the <a href="https://warwick.ac.uk/fac/cross_fac/dimap/">Centre for Discrete Mathematics and its Applications (DIMAP)</a>, and the <a href="http://wmlg.io/">Warwick Machine Learning Group</a>. I organise the <a href="https://warwick.ac.uk/fac/cross_fac/dimap/seminars">DIMAP Seminar</a>, which regularly hosts talks by leading researchers in Theoretical Computer Science and Discrete Mathematics.',
     "My primary research interests lie in the design of algorithms for NP-hard combinatorial optimization problems, often via the development of new graph-theoretic tools in combination with classical optimization techniques. My current research goals include developing new mathematical models for the analysis of preprocessing algorithms, fixed-parameter and approximation algorithms, streaming algorithms, applications of structural graph theory in the design of faster algorithms for constraint satisfaction, and combinatorial testing of software systems.",
     "My research has been supported (as PI) by EPSRC grants PARITY (EP/V007793/1) and MULTIPROCESS (EP/V044621/1), and (as co-I) by <em>Digital twins of robust automation, planning and routing for environmental navigation optimisation and impact</em> (Sir David Attenborough DT project, original record 72777).",
-    "I am always looking for excellent PhD students, so if you are interested in working on challenging topics in algorithms, please get in touch with me.",
   ],
 
   publicationsNoteHtml:
@@ -42,12 +41,24 @@ window.SITE_DATA = {
   publications: [
     // ── 2026 ────────────────────────────────────────────────────────────────
     {
+      title: "Algorithms for Euclidean Distance Matrix Completion: Exploiting Proximity to Triviality",
+      type: "Conference",
+      venue: "SoCG 2026: 49:1–49:15",
+      year: "2026",
+      authors: "Fedor V. Fomin, Petr A. Golovach, M. S. Ramanujan, Saket Saurabh",
+      links: [
+        { label: "DBLP", url: "https://dblp.org/db/conf/compgeom/compgeom2026.html#conf/compgeom/FominGRS26" },
+      ],
+    },
+    {
       title: "Augmenting to 4-vertex connectivity is fixed-parameter tractable",
       type: "Conference",
-      venue: "SODA 2026 (to appear)",
+      venue: "SODA 2026: 2015–2042",
       year: "2026",
-      authors: "", // TODO: add author list
-      links: [],
+      authors: "Johannes Carmesin, M. S. Ramanujan",
+      links: [
+        { label: "DBLP", url: "https://dblp.org/db/conf/soda/soda2026.html#conf/soda/Carmesin026" },
+      ],
     },
 
     // ── 2025 ────────────────────────────────────────────────────────────────
@@ -1114,6 +1125,34 @@ window.SITE_DATA = {
     },
   ],
 
+  manuscripts: {
+    note: "Working manuscripts and self-contained expositions of my own and others' papers.",
+    groups: [
+      {
+        heading: "Working Manuscripts",
+        items: [],
+        // Example entry:
+        // {
+        //   title: "Title of manuscript",
+        //   meta: "Draft · December 2026",
+        //   description: "Short one-line summary.",
+        //   links: [{ label: "PDF", url: "files/my-draft.pdf" }],
+        // },
+      },
+      {
+        heading: "Expositions & Reading Notes",
+        items: [],
+        // Example entry:
+        // {
+        //   title: "Notes on ...",
+        //   meta: "Exposition of Author (Venue Year)",
+        //   description: "Short summary of what the notes cover.",
+        //   links: [{ label: "PDF", url: "files/notes.pdf" }],
+        // },
+      },
+    ],
+  },
+
   supervisions: {
     current: [
       {
@@ -1122,26 +1161,20 @@ window.SITE_DATA = {
         period: "2025 – present",
         details: "Department of Computer Science, University of Warwick",
       },
+    ],
+    alumni: [
       {
         name: "Satyabrata Jana",
         role: "Postdoc",
-        period: "2024 – present",
+        period: "2024 – 2026",
         details: "",
       },
       {
         name: "Peter Strulo",
         role: "PhD Student",
-        period: "2022 – present",
+        period: "2022 – 2026",
         details: "Department of Computer Science, University of Warwick",
       },
-      {
-        name: "Patrick O'Hara",
-        role: "PhD Student",
-        period: "2020 – present",
-        details: "Department of Computer Science, University of Warwick. Co-supervised with Prof. Theo Damoulas.",
-      },
-    ],
-    alumni: [
       {
         name: "Václav Blažej",
         role: "Postdoc",
@@ -1215,59 +1248,7 @@ window.SITE_DATA = {
       'IJCAI 2018, ' +
       '<a href="https://icalp2019.upatras.gr/">ICALP (Track A) 2019</a>, ' +
       '<a href="https://tcs.rwth-aachen.de/mfcs2019/">MFCS 2019</a>, ' +
-      'FSTTCS 2019, IJCAI 2019, AAAI 2020, ECAI 2020, IPEC 2022, SOSA 2023.',
-  ],
-
-  events: [
-    {
-      title: "DIMAP Theory Day",
-      period: "2022",
-      role: "Co-organizer",
-      url: "http://dimaptheoryday22.weebly.com",
-    },
-    {
-      title: "Parameterized Complexity of Computational Reasoning (PCCR) Workshop (co-located with FLoC 2022)",
-      period: "2022",
-      role: "Co-organizer",
-      url: "https://algorithms.leeds.ac.uk/pccr2022/",
-    },
-    {
-      title: "3rd IMA and OR Society Conference on Mathematics of Operational Research",
-      period: "2021",
-      role: "Invited speaker",
-    },
-    {
-      title: "PC301 Parameterized Complexity Workshop",
-      period: "",
-      role: "Tutorial",
-      url: "https://sites.google.com/view/parameterized-algorithms-301/home",
-    },
-    {
-      title: "ALGOUK / BCTCS 2020",
-      period: "2020",
-      role: "Invited speaker",
-      url: "https://cs.swansea.ac.uk/bctcs2020/",
-    },
-    {
-      title: "Algorithmic Tractability via Sparsifiers",
-      period: "2019",
-      role: "Invited speaker",
-    },
-    {
-      title: "DIMAP Workshop on Advances in Modern Graph Algorithms",
-      period: "2019",
-      role: "Co-organizer",
-    },
-    {
-      title: "Workshop on Constrained Recognition (co-located with ICALP 2018)",
-      period: "2018",
-      role: "Invited speaker",
-    },
-    {
-      title: "Workshop on Recent Advances in Parameterized Complexity",
-      period: "2017",
-      role: "Invited speaker",
-    },
+      'FSTTCS 2019, IJCAI 2019, AAAI 2020, ECAI 2020, IPEC 2022, SOSA 2023, SODA 2027.',
   ],
 
   lastUpdated: "December 2026",

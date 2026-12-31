@@ -229,6 +229,48 @@
 
   renderPublications();
 
+  // Manuscripts & Notes
+  const msNote = document.getElementById("manuscripts-note");
+  const msList = document.getElementById("manuscripts-list");
+  if (data.manuscripts && msList) {
+    if (msNote) {
+      if (data.manuscripts.note) {
+        msNote.textContent = data.manuscripts.note;
+      } else {
+        msNote.style.display = "none";
+      }
+    }
+    (data.manuscripts.groups || []).forEach(function (group) {
+      const col = el("div", "sup-group");
+      col.appendChild(el("h3", "sub-heading", group.heading));
+      if (!group.items || !group.items.length) {
+        col.appendChild(el("p", "empty-note", "Nothing posted yet."));
+      } else {
+        const list = el("ul", "sup-list");
+        group.items.forEach(function (item) {
+          const li = el("li", "sup-item");
+          const head = el("div", "sup-head");
+          head.appendChild(el("strong", "", item.title));
+          if (item.meta) head.appendChild(el("span", "sup-meta", item.meta));
+          li.appendChild(head);
+          if (item.description) {
+            li.appendChild(el("p", "sup-details", item.description));
+          }
+          if (item.links && item.links.length) {
+            const linkRow = el("div", "pub-links");
+            item.links.forEach(function (l) {
+              linkRow.appendChild(safeLink(l.label, l.url, "inline-link"));
+            });
+            li.appendChild(linkRow);
+          }
+          list.appendChild(li);
+        });
+        col.appendChild(list);
+      }
+      msList.appendChild(col);
+    });
+  }
+
   // Supervisions
   const supContainer = document.getElementById("supervisions-list");
   function renderGroup(heading, people) {
@@ -278,24 +320,6 @@
     const p = document.createElement("p");
     p.innerHTML = html;
     serviceContainer.appendChild(p);
-  });
-
-  // Events
-  const eventsList = document.getElementById("events-list");
-  (data.events || []).forEach(function (ev) {
-    const row = el("article", "row-item");
-    row.appendChild(el("div", "row-date", ev.period || ""));
-    const body = el("div", "row-body");
-    const heading = el("h3", "row-title");
-    if (ev.url) {
-      heading.appendChild(safeLink(ev.title, ev.url));
-    } else {
-      heading.textContent = ev.title;
-    }
-    body.appendChild(heading);
-    if (ev.role) body.appendChild(el("p", "row-meta", ev.role));
-    row.appendChild(body);
-    eventsList.appendChild(row);
   });
 
   // Footer

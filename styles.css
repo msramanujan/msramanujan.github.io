@@ -440,6 +440,13 @@ a:hover {
   color: var(--muted);
 }
 
+.empty-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
 /* Talks & Events rows */
 .row-item {
   display: grid;
