@@ -241,6 +241,9 @@ const talksHtml = (data.talks || [])
 // Service
 const serviceHtml = (data.serviceHtml || []).map((html) => `<p>${html}</p>`).join("\n          ");
 
+// Events
+const eventsHtml = (data.eventsHtml || []).map((html) => `<p>${html}</p>`).join("\n          ");
+
 // Footer
 const footerText =
   data.profile.name + (data.lastUpdated ? " · Last updated " + data.lastUpdated : "");
@@ -354,6 +357,7 @@ const html = `<!DOCTYPE html>
         <a href="#supervisions">Supervisions</a>
         <a href="#talks">Talks</a>
         <a href="#service">Service</a>
+        <a href="#events">Events</a>
       </nav>
     </header>
 
@@ -424,6 +428,13 @@ const html = `<!DOCTYPE html>
         <h2>Professional Service</h2>
         <div id="service-content" class="prose">
           ${serviceHtml}
+        </div>
+      </section>
+
+      <section id="events" class="section">
+        <h2>Events</h2>
+        <div id="events-content" class="prose">
+          ${eventsHtml}
         </div>
       </section>
     </main>

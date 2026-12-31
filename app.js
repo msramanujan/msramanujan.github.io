@@ -572,6 +572,17 @@
     serviceContainer.appendChild(p);
   });
 
+  // Events
+  const eventsContainer = document.getElementById("events-content");
+  if (eventsContainer) {
+    eventsContainer.innerHTML = "";
+    (data.eventsHtml || []).forEach(function (html) {
+      const p = document.createElement("p");
+      p.innerHTML = html;
+      eventsContainer.appendChild(p);
+    });
+  }
+
   // Footer
   const footer = document.getElementById("footer-text");
   footer.textContent =

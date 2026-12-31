@@ -1279,5 +1279,18 @@ window.SITE_DATA = {
       'FSTTCS 2019, IJCAI 2019, AAAI 2020, ECAI 2020, IPEC 2022, SOSA 2023, SODA 2027.',
   ],
 
+  eventsHtml: [
+    '<strong>Organised &amp; Invited:</strong> ' +
+      '<a href="http://dimaptheoryday22.weebly.com">DIMAP Theory Day 2022</a> (co-organizer), ' +
+      '<a href="https://algorithms.leeds.ac.uk/pccr2022/">PCCR Workshop / FLoC 2022</a> (co-organizer), ' +
+      '3rd IMA and OR Society Conference on Mathematics of Operational Research 2021 (invited speaker), ' +
+      '<a href="https://sites.google.com/view/parameterized-algorithms-301/home">PC301 Parameterized Complexity Workshop</a> (tutorial), ' +
+      '<a href="https://cs.swansea.ac.uk/bctcs2020/">ALGOUK / BCTCS 2020</a> (invited speaker), ' +
+      'Algorithmic Tractability via Sparsifiers 2019 (invited speaker), ' +
+      'DIMAP Workshop on Advances in Modern Graph Algorithms 2019 (co-organizer), ' +
+      'Workshop on Constrained Recognition / ICALP 2018 (invited speaker), ' +
+      'Workshop on Recent Advances in Parameterized Complexity 2017 (invited speaker).',
+  ],
+
   lastUpdated: "December 2026",
 };
