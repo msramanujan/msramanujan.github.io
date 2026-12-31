@@ -397,6 +397,12 @@ a:hover {
   gap: 1.5rem;
 }
 
+.manuscripts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 .sub-heading {
   margin: 0 0 0.7rem;
   font-size: 0.9rem;

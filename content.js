@@ -1130,14 +1130,44 @@ window.SITE_DATA = {
     groups: [
       {
         heading: "Working Manuscripts",
-        items: [],
-        // Example entry:
-        // {
-        //   title: "Title of manuscript",
-        //   meta: "Draft · December 2026",
-        //   description: "Short one-line summary.",
-        //   links: [{ label: "PDF", url: "files/my-draft.pdf" }],
-        // },
+        items: [
+          {
+            title: "When Recursion is Better than Permutation: Breaking the Factorial Barrier for Directed Feedback Vertex Set",
+            meta: "Daniel Lokshtanov, M. S. Ramanujan, Saket Saurabh · Dec 2026",
+            descriptionHtml:
+              "In this paper, we break the factorial barrier for Directed Feedback Vertex Set, solving it in 2<sup>O(k(1 + log* k))</sup>(n + m) time and polynomial space using only elementary separator techniques. This resolves the o(k log k)-exponent question that had been open since DFVS was proved fixed-parameter tractable in 2008.",
+            links: [
+              { label: "arXiv:2612.23251", url: "https://arxiv.org/abs/2612.23251v1" },
+            ],
+          },
+          {
+            title: "Directed Feedback Vertex Set has No Polynomial Kernel",
+            meta: "Madhumita Kundu, Daniel Lokshtanov, Fahad Panolan, M. S. Ramanujan, Saket Saurabh, Meirav Zehavi · Dec 2026",
+            descriptionHtml:
+              "In this paper, we prove that Directed Feedback Vertex Set admits no polynomial compression unless NP ⊆ coNP/poly (and no polynomial Turing kernel unless every problem in WK[1] does), even on bipartite oriented graphs of maximum total degree three with a packing of k disjoint directed cycles, an FVS of size k+1, and pathwidth at most 10k+4. This settles one of the oldest open questions in kernelization via a WK[1]-hardness reduction from Set Cover.",
+            links: [
+              { label: "arXiv:2612.15451", url: "https://arxiv.org/abs/2612.15451" },
+            ],
+          },
+          {
+            title: "How to Make Shortest-Path Metrics Euclidean by Reweighting a Few Edges",
+            meta: "Matthias Bentert, Fedor V. Fomin, Petr A. Golovach, M. S. Ramanujan · Nov 2026",
+            descriptionHtml:
+              "In this paper, we show that deciding whether changing at most k edge weights makes a graph's shortest-path metric isometrically embeddable in ℝ<sup>d</sup> is polynomial-time solvable for every constant k (independently of d), and W[1]-hard parameterized by k for any d ≥ 1. Our techniques also extend to any metric class characterized by polynomial tests on bounded-size distance subsets, including tree metrics, δ-hyperbolic metrics, and Manhattan-plane metrics.",
+            links: [
+              { label: "arXiv:2611.37591", url: "https://arxiv.org/abs/2611.37591" },
+            ],
+          },
+          {
+            title: "Directed disjoint shortest paths via guillotine cuts",
+            meta: "William Lochet, M. S. Ramanujan, Saket Saurabh · Nov 2026",
+            descriptionHtml:
+              "In this paper, we give a simple algorithm that solves the directed disjoint shortest paths problem with k terminal pairs in n<sup>O(k²)</sup> time on n-vertex digraphs. We also sketch how to improve the running time to n<sup>O(k log k)</sup>.",
+            links: [
+              { label: "arXiv:2611.36548", url: "https://arxiv.org/abs/2611.36548" },
+            ],
+          },
+        ],
       },
       {
         heading: "Expositions & Reading Notes",

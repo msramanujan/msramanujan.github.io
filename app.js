@@ -253,7 +253,11 @@
           head.appendChild(el("strong", "", item.title));
           if (item.meta) head.appendChild(el("span", "sup-meta", item.meta));
           li.appendChild(head);
-          if (item.description) {
+          if (item.descriptionHtml) {
+            const p = el("p", "sup-details");
+            p.innerHTML = item.descriptionHtml;
+            li.appendChild(p);
+          } else if (item.description) {
             li.appendChild(el("p", "sup-details", item.description));
           }
           if (item.links && item.links.length) {
