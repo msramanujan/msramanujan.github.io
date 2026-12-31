@@ -1281,7 +1281,7 @@ window.SITE_DATA = {
 
   eventsHtml: [
     '<strong>Organised:</strong> ' +
-      '<a href="https://mtpc-workshop2026.weebly.com/">Workshop on Modern Trends in Parameterized Complexity 2026</a> (<a href="https://mtpc-workshop2026.weebly.com/workshop-photos.html">photos</a>), ' +
+      '<a href="https://mtpc-workshop2026.weebly.com/">Workshop on Modern Trends in Parameterized Complexity 2026</a>, ' +
       '<a href="http://dimaptheoryday22.weebly.com">DIMAP Theory Day 2022</a>, ' +
       '<a href="https://algorithms.leeds.ac.uk/pccr2022/">PCCR Workshop / FLoC 2022</a>, ' +
       'DIMAP Workshop on Advances in Modern Graph Algorithms 2019.',
