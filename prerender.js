@@ -10,6 +10,7 @@ function assetVersion(file) {
 const cssV = assetVersion("styles.css");
 const contentV = assetVersion("content.js");
 const appV = assetVersion("app.js");
+
 const contentCode = fs.readFileSync(path.join(root, "content.js"), "utf8");
 const sandboxWindow = {};
 new Function("window", contentCode)(sandboxWindow);
@@ -55,55 +56,6 @@ if (data.contact) {
   contactHtml = `<strong>Contact</strong>\n          <div class="contact-lines">${parts.join("")}</div>`;
 }
 
-// Publications grouped by year
-const pubs = data.publications || [];
-const pubGroups = [];
-const seenYears = new Map();
-for (const pub of pubs) {
-  const y = pub.year || "Other";
-  if (!seenYears.has(y)) {
-    const arr = [];
-    seenYears.set(y, arr);
-    pubGroups.push({ year: y, items: arr });
-  }
-  seenYears.get(y).push(pub);
-}
-
-const pubsNoteHtml = data.publicationsNoteHtml
-  ? `Showing ${pubs.length} of ${pubs.length} publications · ${data.publicationsNoteHtml}`
-  : `Showing ${pubs.length} of ${pubs.length} publications`;
-
-const pubsHtml = pubGroups
-  .map((group) => {
-    const cards = group.items
-      .map((pub) => {
-        const idSpan = pub.id ? `<span class="pub-id">[${esc(pub.id)}]</span>` : "";
-        const titleInner = pub.titleHtml ? pub.titleHtml : esc(pub.title);
-        const badge = pub.type
-          ? `<span class="badge badge-${esc(pub.type.toLowerCase())}">${esc(pub.type)}</span>`
-          : "";
-        const authors = pub.authors ? `<p class="pub-authors">${esc(pub.authors)}</p>` : "";
-        const venue = pub.venue ? `<p class="pub-venue">${esc(pub.venue)}</p>` : "";
-        const details = pub.description
-          ? `<details class="pub-details"><summary>Summary</summary><p>${esc(pub.description)}</p></details>`
-          : "";
-        const links =
-          pub.links && pub.links.length
-            ? `<div class="pub-links">${pub.links.map((l) => linkHtml(l.label, l.url, "inline-link")).join("")}</div>`
-            : "";
-        return `<article class="pub-item">
-              <div class="pub-top"><h4 class="pub-title">${idSpan}<span>${titleInner}</span></h4>${badge}</div>
-              ${authors}${venue}${details}${links}
-            </article>`;
-      })
-      .join("\n            ");
-    return `<div class="year-group">
-            <h3 class="year-heading">${esc(group.year)}</h3>
-            ${cards}
-          </div>`;
-  })
-  .join("\n          ");
-
 // Manuscripts & Notes
 const msNote = (data.manuscripts && data.manuscripts.note) || "";
 const msHtml = ((data.manuscripts && data.manuscripts.groups) || [])
@@ -138,6 +90,87 @@ const msHtml = ((data.manuscripts && data.manuscripts.groups) || [])
           </div>`;
   })
   .join("\n          ");
+
+// Publications (latest year expanded, earlier years inside <details> for clean UX + full crawlability)
+const pubs = data.publications || [];
+const latestYear = pubs.reduce((max, p) => {
+  const y = parseInt(p.year, 10);
+  return !isNaN(y) && y > max ? y : max;
+}, 0);
+const latestStr = String(latestYear);
+
+function groupByYear(list) {
+  const groups = [];
+  const seen = new Map();
+  for (const pub of list) {
+    const y = pub.year || "Other";
+    if (!seen.has(y)) {
+      const arr = [];
+      seen.set(y, arr);
+      groups.push({ year: y, items: arr });
+    }
+    seen.get(y).push(pub);
+  }
+  return groups;
+}
+
+function renderYearGroups(groups) {
+  return groups
+    .map((group) => {
+      const cards = group.items
+        .map((pub) => {
+          const idSpan = pub.id ? `<span class="pub-id">[${esc(pub.id)}]</span>` : "";
+          const titleInner = pub.titleHtml ? pub.titleHtml : esc(pub.title);
+          const badge = pub.type
+            ? `<span class="badge badge-${esc(pub.type.toLowerCase())}">${esc(pub.type)}</span>`
+            : "";
+          const authors = pub.authors ? `<p class="pub-authors">${esc(pub.authors)}</p>` : "";
+          const venue = pub.venue ? `<p class="pub-venue">${esc(pub.venue)}</p>` : "";
+          const details = pub.description
+            ? `<details class="pub-details"><summary>Summary</summary><p>${esc(pub.description)}</p></details>`
+            : "";
+          const links =
+            pub.links && pub.links.length
+              ? `<div class="pub-links">${pub.links.map((l) => linkHtml(l.label, l.url, "inline-link")).join("")}</div>`
+              : "";
+          return `<article class="pub-item">
+              <div class="pub-top"><h4 class="pub-title">${idSpan}<span>${titleInner}</span></h4>${badge}</div>
+              ${authors}${venue}${details}${links}
+            </article>`;
+        })
+        .join("\n            ");
+      return `<div class="year-group">
+            <h3 class="year-heading">${esc(group.year)}</h3>
+            ${cards}
+          </div>`;
+    })
+    .join("\n          ");
+}
+
+const recentPubs = pubs.filter((p) => String(p.year) === latestStr);
+const earlierPubs = pubs.filter((p) => String(p.year) !== latestStr);
+const earlierYears = earlierPubs.map((p) => parseInt(p.year, 10)).filter((y) => !isNaN(y));
+const earlierRange =
+  earlierYears.length
+    ? `${Math.min(...earlierYears)}–${Math.max(...earlierYears)}`
+    : "";
+
+const pubsNoteHtml = data.publicationsNoteHtml
+  ? `Showing ${pubs.length} of ${pubs.length} publications · ${data.publicationsNoteHtml}`
+  : `Showing ${pubs.length} of ${pubs.length} publications`;
+
+const pubsTopicsHtml = (data.publicationTopics || [])
+  .map((t) => `<button type="button" class="topic-chip">${esc(t.label)}</button>`)
+  .join("\n            ");
+
+const pubsHtml =
+  renderYearGroups(groupByYear(recentPubs)) +
+  (earlierPubs.length
+    ? `\n          <details class="earlier-toggle">
+            <summary>Show earlier publications (${earlierRange} · ${earlierPubs.length} papers)</summary>
+            ${renderYearGroups(groupByYear(earlierPubs))}
+          </details>`
+    : "");
 
 // Supervisions
 function renderSupGroup(heading, people) {
@@ -248,8 +281,8 @@ const html = `<!DOCTYPE html>
 
       <nav class="section-nav" aria-label="Page sections">
         <a href="#about">About</a>
-        <a href="#publications">Publications</a>
         <a href="#manuscripts">Manuscripts &amp; Notes</a>
+        <a href="#publications">Publications</a>
         <a href="#supervisions">Supervisions</a>
         <a href="#talks">Talks</a>
         <a href="#service">Service</a>
@@ -267,6 +300,14 @@ const html = `<!DOCTYPE html>
         </div>
       </section>
 
+      <section id="manuscripts" class="section">
+        <h2>Manuscripts &amp; Notes</h2>
+        <p class="section-note" id="manuscripts-note">${esc(msNote)}</p>
+        <div id="manuscripts-list" class="manuscripts-stack">
+          ${msHtml}
+        </div>
+      </section>
+
       <section id="publications" class="section">
         <div class="section-head">
           <h2>Publications</h2>
@@ -281,17 +322,12 @@ const html = `<!DOCTYPE html>
             <div class="filter-group" id="pub-filters" role="group" aria-label="Filter publications by type"></div>
           </div>
         </div>
+        <div class="topic-chips" id="pub-topics" role="group" aria-label="Filter publications by topic">
+          ${pubsTopicsHtml}
+        </div>
         <p class="section-note" id="pub-note">${pubsNoteHtml}</p>
         <div id="publications-list" class="item-list">
           ${pubsHtml}
-        </div>
-      </section>
-
-      <section id="manuscripts" class="section">
-        <h2>Manuscripts &amp; Notes</h2>
-        <p class="section-note" id="manuscripts-note">${esc(msNote)}</p>
-        <div id="manuscripts-list" class="manuscripts-stack">
-          ${msHtml}
         </div>
       </section>
 
@@ -329,4 +365,4 @@ const html = `<!DOCTYPE html>
 `;
 
 fs.writeFileSync(path.join(root, "index.html"), html, "utf8");
-console.log(`Pre-rendered index.html (${Buffer.byteLength(html, "utf8")} bytes, ${pubs.length} publications)`);
+console.log(`Pre-rendered index.html (${Buffer.byteLength(html, "utf8")} bytes, ${pubs.length} publications: ${recentPubs.length} in ${latestStr}, ${earlierPubs.length} earlier)`);

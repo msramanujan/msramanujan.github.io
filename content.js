@@ -38,6 +38,20 @@ window.SITE_DATA = {
   publicationsNoteHtml:
     'See also my <a href="https://dblp.uni-trier.de/pers/hd/r/Ramanujan:M=_S=.html" target="_blank" rel="noopener noreferrer">DBLP page</a>.',
 
+  // Topic filter chips for navigating publications (matched against title, venue, and summary).
+  publicationTopics: [
+    { label: "Directed FVS", keywords: ["directed feedback", "feedback vertex", "feedback arc", "acyclicity", "strong component", "directed odd cycle"] },
+    { label: "Kernelization", keywords: ["kernel", "compress", "lossy"] },
+    { label: "Cuts & Flows", keywords: ["cut", "bipartization", "odd cycle", "even cycle", "connectivity", "disjoint paths", "survivable", "skew-symmetric"] },
+    { label: "Motion Planning", keywords: ["motion planning", "robot", "multiagent", "pathfinding"] },
+    { label: "SAT / CSP / Backdoors", keywords: ["sat", "csp", "backdoor", "linear temporal", "q-horn", "workflow", "integer programming", "ilp"] },
+    { label: "Tournaments", keywords: ["tournament", "knockout", "hotelling", "majority illusion"] },
+    { label: "Elimination Distance", keywords: ["elimination distance", "treedepth", "decomposing"] },
+    { label: "Approximation", keywords: ["approximat", "psaks", "euclidean", "metric dimension"] },
+    { label: "Streaming", keywords: ["streaming", "sensitivity oracle"] },
+    { label: "Model Checking", keywords: ["model checking", "cmso", "fo "] },
+  ],
+
   publications: [
     // ── 2026 ────────────────────────────────────────────────────────────────
     {

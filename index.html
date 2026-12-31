@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://msramanujan.github.io/" />
   <meta property="og:image" content="https://msramanujan.github.io/assets/photo.webp" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ramanujan Sridharan","alternateName":"M. S. Ramanujan","jobTitle":"Associate Professor","url":"https://msramanujan.github.io/","image":"https://msramanujan.github.io/assets/photo.webp","email":"mailto:r.maadapuzhi-sridharan@warwick.ac.uk","affiliation":{"@type":"Organization","name":"Department of Computer Science, University of Warwick","url":"https://warwick.ac.uk/fac/sci/dcs/"},"sameAs":["https://dblp.uni-trier.de/pers/hd/r/Ramanujan:M=_S=.html"]}</script>
-  <link rel="stylesheet" href="styles.css?v=efb34f40" />
+  <link rel="stylesheet" href="styles.css?v=94333331" />
 </head>
 <body>
   <div class="page">
@@ -46,8 +46,8 @@
 
       <nav class="section-nav" aria-label="Page sections">
         <a href="#about">About</a>
-        <a href="#publications">Publications</a>
         <a href="#manuscripts">Manuscripts &amp; Notes</a>
+        <a href="#publications">Publications</a>
         <a href="#supervisions">Supervisions</a>
         <a href="#talks">Talks</a>
         <a href="#service">Service</a>
@@ -68,6 +68,36 @@
         </div>
       </section>
 
+      <section id="manuscripts" class="section">
+        <h2>Manuscripts &amp; Notes</h2>
+        <p class="section-note" id="manuscripts-note">Working manuscripts and self-contained expositions of my own and others' papers.</p>
+        <div id="manuscripts-list" class="manuscripts-stack">
+          <div class="sup-group">
+            <h3 class="sub-heading">Working Manuscripts</h3>
+            <ul class="sup-list"><li class="sup-item">
+              <div class="sup-head"><strong>When Recursion is Better than Permutation: Breaking the Factorial Barrier for Directed Feedback Vertex Set</strong><span class="sup-meta">Daniel Lokshtanov, M. S. Ramanujan, Saket Saurabh · Dec 2026</span></div>
+              <p class="sup-details">In this paper, we break the factorial barrier for Directed Feedback Vertex Set, solving it in 2<sup>O(k(1 + log* k))</sup>(n + m) time and polynomial space using only elementary separator techniques. This resolves the o(k log k)-exponent question that had been open since DFVS was proved fixed-parameter tractable in 2008.</p><div class="pub-links"><a class="inline-link" href="https://arxiv.org/abs/2612.23251v1" target="_blank" rel="noopener noreferrer">arXiv:2612.23251</a></div>
+            </li>
+            <li class="sup-item">
+              <div class="sup-head"><strong>Directed Feedback Vertex Set has No Polynomial Kernel</strong><span class="sup-meta">Madhumita Kundu, Daniel Lokshtanov, Fahad Panolan, M. S. Ramanujan, Saket Saurabh, Meirav Zehavi · Dec 2026</span></div>
+              <p class="sup-details">In this paper, we prove that Directed Feedback Vertex Set admits no polynomial compression unless NP ⊆ coNP/poly (and no polynomial Turing kernel unless every problem in WK[1] does), even on bipartite oriented graphs of maximum total degree three with a packing of k disjoint directed cycles, an FVS of size k+1, and pathwidth at most 10k+4. This settles one of the oldest open questions in kernelization via a WK[1]-hardness reduction from Set Cover.</p><div class="pub-links"><a class="inline-link" href="https://arxiv.org/abs/2612.15451" target="_blank" rel="noopener noreferrer">arXiv:2612.15451</a></div>
+            </li>
+            <li class="sup-item">
+              <div class="sup-head"><strong>How to Make Shortest-Path Metrics Euclidean by Reweighting a Few Edges</strong><span class="sup-meta">Matthias Bentert, Fedor V. Fomin, Petr A. Golovach, M. S. Ramanujan · Nov 2026</span></div>
+              <p class="sup-details">In this paper, we show that deciding whether changing at most k edge weights makes a graph's shortest-path metric isometrically embeddable in ℝ<sup>d</sup> is polynomial-time solvable for every constant k (independently of d), and W[1]-hard parameterized by k for any d ≥ 1. Our techniques also extend to any metric class characterized by polynomial tests on bounded-size distance subsets, including tree metrics, δ-hyperbolic metrics, and Manhattan-plane metrics.</p><div class="pub-links"><a class="inline-link" href="https://arxiv.org/abs/2611.37591" target="_blank" rel="noopener noreferrer">arXiv:2611.37591</a></div>
+            </li>
+            <li class="sup-item">
+              <div class="sup-head"><strong>Directed disjoint shortest paths via guillotine cuts</strong><span class="sup-meta">William Lochet, M. S. Ramanujan, Saket Saurabh · Nov 2026</span></div>
+              <p class="sup-details">In this paper, we give a simple algorithm that solves the directed disjoint shortest paths problem with k terminal pairs in n<sup>O(k²)</sup> time on n-vertex digraphs. We also sketch how to improve the running time to n<sup>O(k log k)</sup>.</p><div class="pub-links"><a class="inline-link" href="https://arxiv.org/abs/2611.36548" target="_blank" rel="noopener noreferrer">arXiv:2611.36548</a></div>
+            </li></ul>
+          </div>
+          <div class="sup-group">
+            <h3 class="sub-heading">Expositions &amp; Reading Notes</h3>
+            <p class="empty-note">Nothing posted yet.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="publications" class="section">
         <div class="section-head">
           <h2>Publications</h2>
@@ -81,6 +111,18 @@
             />
             <div class="filter-group" id="pub-filters" role="group" aria-label="Filter publications by type"></div>
           </div>
+        </div>
+        <div class="topic-chips" id="pub-topics" role="group" aria-label="Filter publications by topic">
+          <button type="button" class="topic-chip">Directed FVS</button>
+            <button type="button" class="topic-chip">Kernelization</button>
+            <button type="button" class="topic-chip">Cuts &amp; Flows</button>
+            <button type="button" class="topic-chip">Motion Planning</button>
+            <button type="button" class="topic-chip">SAT / CSP / Backdoors</button>
+            <button type="button" class="topic-chip">Tournaments</button>
+            <button type="button" class="topic-chip">Elimination Distance</button>
+            <button type="button" class="topic-chip">Approximation</button>
+            <button type="button" class="topic-chip">Streaming</button>
+            <button type="button" class="topic-chip">Model Checking</button>
         </div>
         <p class="section-note" id="pub-note">Showing 111 of 111 publications · See also my <a href="https://dblp.uni-trier.de/pers/hd/r/Ramanujan:M=_S=.html" target="_blank" rel="noopener noreferrer">DBLP page</a>.</p>
         <div id="publications-list" class="item-list">
@@ -115,7 +157,9 @@
               <p class="pub-authors">Johannes Carmesin, M. S. Ramanujan</p><p class="pub-venue">SODA 2026: 2015–2042</p><div class="pub-links"><a class="inline-link" href="https://dblp.org/db/conf/soda/soda2026.html#conf/soda/Carmesin026" target="_blank" rel="noopener noreferrer">DBLP</a></div>
             </article>
           </div>
-          <div class="year-group">
+          <details class="earlier-toggle">
+            <summary>Show earlier publications (2010–2025 · 104 papers)</summary>
+            <div class="year-group">
             <h3 class="year-heading">2025</h3>
             <article class="pub-item">
               <div class="pub-top"><h4 class="pub-title"><span>A Minor-Testing Approach for Coordinated Motion Planning with Sliding Robots</span></h4><span class="badge badge-conference">Conference</span></div>
@@ -579,36 +623,7 @@
               <p class="pub-authors">Abhimanyu M. Ambalath, Radheshyam Balasundaram, Chintan Rao H., Venkata Koppula, Neeldhara Misra, Geevarghese Philip, M. S. Ramanujan</p><p class="pub-venue">IPEC 2010</p>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section id="manuscripts" class="section">
-        <h2>Manuscripts &amp; Notes</h2>
-        <p class="section-note" id="manuscripts-note">Working manuscripts and self-contained expositions of my own and others' papers.</p>
-        <div id="manuscripts-list" class="manuscripts-stack">
-          <div class="sup-group">
-            <h3 class="sub-heading">Working Manuscripts</h3>
-            <ul class="sup-list"><li class="sup-item">
-              <div class="sup-head"><strong>When Recursion is Better than Permutation: Breaking the Factorial Barrier for Directed Feedback Vertex Set</strong><span class="sup-meta">Daniel Lokshtanov, M. S. Ramanujan, Saket Saurabh · Dec 2026</span></div>
-              <p class="sup-details">In this paper, we break the factorial barrier for Directed Feedback Vertex Set, solving it in 2<sup>O(k(1 + log* k))</sup>(n + m) time and polynomial space using only elementary separator techniques. This resolves the o(k log k)-exponent question that had been open since DFVS was proved fixed-parameter tractable in 2008.</p><div class="pub-links"><a class="inline-link" href="https://arxiv.org/abs/2612.23251v1" target="_blank" rel="noopener noreferrer">arXiv:2612.23251</a></div>
-            </li>
-            <li class="sup-item">
-              <div class="sup-head"><strong>Directed Feedback Vertex Set has No Polynomial Kernel</strong><span class="sup-meta">Madhumita Kundu, Daniel Lokshtanov, Fahad Panolan, M. S. Ramanujan, Saket Saurabh, Meirav Zehavi · Dec 2026</span></div>
-              <p class="sup-details">In this paper, we prove that Directed Feedback Vertex Set admits no polynomial compression unless NP ⊆ coNP/poly (and no polynomial Turing kernel unless every problem in WK[1] does), even on bipartite oriented graphs of maximum total degree three with a packing of k disjoint directed cycles, an FVS of size k+1, and pathwidth at most 10k+4. This settles one of the oldest open questions in kernelization via a WK[1]-hardness reduction from Set Cover.</p><div class="pub-links"><a class="inline-link" href="https://arxiv.org/abs/2612.15451" target="_blank" rel="noopener noreferrer">arXiv:2612.15451</a></div>
-            </li>
-            <li class="sup-item">
-              <div class="sup-head"><strong>How to Make Shortest-Path Metrics Euclidean by Reweighting a Few Edges</strong><span class="sup-meta">Matthias Bentert, Fedor V. Fomin, Petr A. Golovach, M. S. Ramanujan · Nov 2026</span></div>
-              <p class="sup-details">In this paper, we show that deciding whether changing at most k edge weights makes a graph's shortest-path metric isometrically embeddable in ℝ<sup>d</sup> is polynomial-time solvable for every constant k (independently of d), and W[1]-hard parameterized by k for any d ≥ 1. Our techniques also extend to any metric class characterized by polynomial tests on bounded-size distance subsets, including tree metrics, δ-hyperbolic metrics, and Manhattan-plane metrics.</p><div class="pub-links"><a class="inline-link" href="https://arxiv.org/abs/2611.37591" target="_blank" rel="noopener noreferrer">arXiv:2611.37591</a></div>
-            </li>
-            <li class="sup-item">
-              <div class="sup-head"><strong>Directed disjoint shortest paths via guillotine cuts</strong><span class="sup-meta">William Lochet, M. S. Ramanujan, Saket Saurabh · Nov 2026</span></div>
-              <p class="sup-details">In this paper, we give a simple algorithm that solves the directed disjoint shortest paths problem with k terminal pairs in n<sup>O(k²)</sup> time on n-vertex digraphs. We also sketch how to improve the running time to n<sup>O(k log k)</sup>.</p><div class="pub-links"><a class="inline-link" href="https://arxiv.org/abs/2611.36548" target="_blank" rel="noopener noreferrer">arXiv:2611.36548</a></div>
-            </li></ul>
-          </div>
-          <div class="sup-group">
-            <h3 class="sub-heading">Expositions &amp; Reading Notes</h3>
-            <p class="empty-note">Nothing posted yet.</p>
-          </div>
+          </details>
         </div>
       </section>
 
@@ -716,7 +731,7 @@
     </footer>
   </div>
 
-  <script src="content.js?v=389e4f65"></script>
-  <script src="app.js?v=e1f2faae"></script>
+  <script src="content.js?v=a9c36769"></script>
+  <script src="app.js?v=0ac7397d"></script>
 </body>
 </html>

@@ -284,6 +284,79 @@ a:hover {
   color: #fff;
 }
 
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.9rem;
+}
+
+.topic-chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.topic-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.topic-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.earlier-toggle {
+  margin-top: 0.5rem;
+}
+
+.earlier-toggle > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  margin-bottom: 1.25rem;
+}
+
+.earlier-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier-toggle > summary:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.earlier-toggle > summary::before {
+  content: "▸";
+  font-size: 0.85em;
+  transition: transform 0.15s ease;
+}
+
+.earlier-toggle[open] > summary::before {
+  transform: rotate(90deg);
+}
+
 /* Publications */
 .year-group {
   margin-bottom: 1.5rem;
@@ -529,7 +602,9 @@ a:hover {
 
 @media print {
   .section-nav,
-  .pub-controls {
+  .pub-controls,
+  .topic-chips,
+  .earlier-toggle > summary {
     display: none;
   }
 
