@@ -93,11 +93,17 @@ const msHtml = ((data.manuscripts && data.manuscripts.groups) || [])
 
 // Publications (latest year expanded, earlier years inside <details> for clean UX + full crawlability)
 const pubs = data.publications || [];
-const latestYear = pubs.reduce((max, p) => {
-  const y = parseInt(p.year, 10);
-  return !isNaN(y) && y > max ? y : max;
-}, 0);
-const latestStr = String(latestYear);
+const allYearsDesc = Array.from(
+  new Set(pubs.map((p) => String(p.year || "")).filter(Boolean))
+).sort((a, b) => (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0));
+const expandedYears = new Set();
+let expandedCount = 0;
+for (const y of allYearsDesc) {
+  expandedYears.add(y);
+  expandedCount += pubs.filter((p) => String(p.year) === y).length;
+  if (expandedCount >= 4) break;
+}
+const expandedLabel = Array.from(expandedYears).join(", ");
 
 function groupByYear(list) {
   const groups = [];
@@ -147,8 +153,8 @@ function renderYearGroups(groups) {
     .join("\n          ");
 }
 
-const recentPubs = pubs.filter((p) => String(p.year) === latestStr);
-const earlierPubs = pubs.filter((p) => String(p.year) !== latestStr);
+const recentPubs = pubs.filter((p) => expandedYears.has(String(p.year)));
+const earlierPubs = pubs.filter((p) => !expandedYears.has(String(p.year)));
 const earlierYears = earlierPubs.map((p) => parseInt(p.year, 10)).filter((y) => !isNaN(y));
 const earlierRange =
   earlierYears.length
@@ -365,4 +371,4 @@ const html = `<!DOCTYPE html>
 `;
 
 fs.writeFileSync(path.join(root, "index.html"), html, "utf8");
-console.log(`Pre-rendered index.html (${Buffer.byteLength(html, "utf8")} bytes, ${pubs.length} publications: ${recentPubs.length} in ${latestStr}, ${earlierPubs.length} earlier)`);
+console.log(`Pre-rendered index.html (${Buffer.byteLength(html, "utf8")} bytes, ${pubs.length} publications: ${recentPubs.length} in ${expandedLabel}, ${earlierPubs.length} earlier)`);

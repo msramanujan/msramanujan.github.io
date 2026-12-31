@@ -285,13 +285,33 @@
       return;
     }
 
-    // Default view: latest year expanded, earlier years collapsible
-    const latestStr = String(latestYear);
+    // Default view: most recent year(s) expanded (at least 4 papers if available), earlier years collapsible
+    const allYearsDesc = Array.from(
+      new Set(
+        filtered
+          .map(function (p) {
+            return String(p.year || "");
+          })
+          .filter(Boolean)
+      )
+    ).sort(function (a, b) {
+      return (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0);
+    });
+    const expandedYears = new Set();
+    let expandedCount = 0;
+    for (let i = 0; i < allYearsDesc.length; i++) {
+      const y = allYearsDesc[i];
+      expandedYears.add(y);
+      expandedCount += filtered.filter(function (p) {
+        return String(p.year) === y;
+      }).length;
+      if (expandedCount >= 4) break;
+    }
     const recent = filtered.filter(function (p) {
-      return String(p.year) === latestStr;
+      return expandedYears.has(String(p.year));
     });
     const earlier = filtered.filter(function (p) {
-      return String(p.year) !== latestStr;
+      return !expandedYears.has(String(p.year));
     });
 
     groupByYear(recent).forEach(function (group) {

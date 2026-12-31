@@ -53,6 +53,20 @@ window.SITE_DATA = {
   ],
 
   publications: [
+    // ── 2027 ────────────────────────────────────────────────────────────────
+    {
+      title: "Important Cuts with Logical Constraints: A Meta-Theorem for Eulerian Digraphs",
+      type: "Conference",
+      venue: "To appear at SODA 2027",
+      year: "2027",
+      authors: "Václav Blažej, Satyabrata Jana, Jędrzej Olkowski, M. S. Ramanujan, Peter Strulo",
+      description:
+        "We study important separators where the source side cut off by the separator must satisfy a logical constraint (such as acyclicity or bipartiteness), establishing boundedness and meta-theorem results for Eulerian digraphs.",
+      links: [
+        { label: "arXiv:2611.19368", url: "https://arxiv.org/abs/2611.19368" },
+      ],
+    },
+
     // ── 2026 ────────────────────────────────────────────────────────────────
     {
       title: "Routing few robots in a crowded network",
