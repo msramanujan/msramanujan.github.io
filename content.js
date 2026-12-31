@@ -41,6 +41,56 @@ window.SITE_DATA = {
   publications: [
     // ── 2026 ────────────────────────────────────────────────────────────────
     {
+      title: "Routing few robots in a crowded network",
+      type: "Journal",
+      venue: "J. Comput. Syst. Sci. 157: 103753",
+      year: "2026",
+      authors: "Argyrios Deligkas, Eduard Eiben, Robert Ganian, Iyad Kanj, Dominik Leko, M. S. Ramanujan",
+      links: [
+        { label: "DBLP", url: "https://dblp.org/db/journals/jcss/jcss157.html#journals/jcss/DeligkasEGKLR26" },
+      ],
+    },
+    {
+      title: "When recursion is better than iteration: A linear-time algorithm for directed acyclicity with few error vertices",
+      type: "Journal",
+      venue: "J. Comb. Theory Ser. B 177: 143–185",
+      year: "2026",
+      authors: "Daniel Lokshtanov, M. S. Ramanujan, Saket Saurabh",
+      links: [
+        { label: "DBLP", url: "https://dblp.org/db/journals/jctb/jctb177.html#journals/jctb/LokshtanovRS26" },
+      ],
+    },
+    {
+      title: "Lossy Kernelization",
+      type: "Journal",
+      venue: "SIAM J. Comput. 55(5): 1032–1097",
+      year: "2026",
+      authors: "Daniel Lokshtanov, Fahad Panolan, M. S. Ramanujan, Saket Saurabh",
+      links: [
+        { label: "DBLP", url: "https://dblp.org/db/journals/siamcomp/siamcomp55.html#journals/siamcomp/LokshtanovPRS26" },
+      ],
+    },
+    {
+      title: "Packing Short Cycles",
+      type: "Journal",
+      venue: "ACM Trans. Algorithms 22(1): 8:1–8:35",
+      year: "2026",
+      authors: "Matthias Bentert, Fedor V. Fomin, Petr A. Golovach, Tuukka Korhonen, William Lochet, Fahad Panolan, M. S. Ramanujan, Saket Saurabh, Kirill Simonov",
+      links: [
+        { label: "DBLP", url: "https://dblp.org/db/journals/talg/talg22.html#journals/talg/BentertFGKLPRSS26" },
+      ],
+    },
+    {
+      title: "Parameterized Algorithms for Coordinated Motion Planning: Minimizing Energy",
+      type: "Journal",
+      venue: "ACM Trans. Algorithms 22(3): 26:1–26:36",
+      year: "2026",
+      authors: "Argyrios Deligkas, Eduard Eiben, Robert Ganian, Iyad Kanj, M. S. Ramanujan",
+      links: [
+        { label: "DBLP", url: "https://dblp.org/db/journals/talg/talg22.html#journals/talg/DeligkasEGKR26" },
+      ],
+    },
+    {
       title: "Algorithms for Euclidean Distance Matrix Completion: Exploiting Proximity to Triviality",
       type: "Conference",
       venue: "SoCG 2026: 49:1–49:15",
