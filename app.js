@@ -40,12 +40,14 @@
   }
 
   const linksContainer = document.getElementById("profile-links");
+  linksContainer.innerHTML = "";
   (data.profile.links || []).forEach(function (link) {
     linksContainer.appendChild(safeLink(link.label, link.url, "pill-link"));
   });
 
   // About
   const aboutContainer = document.getElementById("about-content");
+  aboutContainer.innerHTML = "";
   (data.about || []).forEach(function (html) {
     const p = document.createElement("p");
     p.innerHTML = html;
@@ -54,6 +56,7 @@
 
   // Contact
   const contactContainer = document.getElementById("contact-content");
+  contactContainer.innerHTML = "";
   const contact = data.contact;
   if (contact) {
     const title = el("strong", "", "Contact");
@@ -75,6 +78,7 @@
   // Publications + filter buttons + search
   const pubNote = document.getElementById("pub-note");
   const pubFilters = document.getElementById("pub-filters");
+  pubFilters.innerHTML = "";
   const pubSearch = document.getElementById("pub-search");
   const pubList = document.getElementById("publications-list");
   const pubs = data.publications || [];
@@ -233,6 +237,7 @@
   const msNote = document.getElementById("manuscripts-note");
   const msList = document.getElementById("manuscripts-list");
   if (data.manuscripts && msList) {
+    msList.innerHTML = "";
     if (msNote) {
       if (data.manuscripts.note) {
         msNote.textContent = data.manuscripts.note;
@@ -277,6 +282,7 @@
 
   // Supervisions
   const supContainer = document.getElementById("supervisions-list");
+  supContainer.innerHTML = "";
   function renderGroup(heading, people) {
     if (!people || !people.length) return;
     const col = el("div", "sup-group");
@@ -307,6 +313,7 @@
 
   // Talks
   const talksList = document.getElementById("talks-list");
+  talksList.innerHTML = "";
   (data.talks || []).forEach(function (talk) {
     const row = el("article", "row-item");
     row.appendChild(el("div", "row-date", talk.date || ""));
@@ -320,6 +327,7 @@
 
   // Service
   const serviceContainer = document.getElementById("service-content");
+  serviceContainer.innerHTML = "";
   (data.serviceHtml || []).forEach(function (html) {
     const p = document.createElement("p");
     p.innerHTML = html;

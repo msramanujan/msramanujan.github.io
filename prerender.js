@@ -1,0 +1,324 @@
+const fs = require("fs");
+const path = require("path");
+
+const root = __dirname;
+const contentCode = fs.readFileSync(path.join(root, "content.js"), "utf8");
+const sandboxWindow = {};
+new Function("window", contentCode)(sandboxWindow);
+const data = sandboxWindow.SITE_DATA;
+
+if (!data) {
+  throw new Error("Could not load window.SITE_DATA from content.js");
+}
+
+function esc(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function linkHtml(label, url, className) {
+  const cls = className ? ` class="${esc(className)}"` : "";
+  const ext = /^https?:\/\//.test(url)
+    ? ' target="_blank" rel="noopener noreferrer"'
+    : "";
+  return `<a${cls} href="${esc(url)}"${ext}>${esc(label)}</a>`;
+}
+
+// Header links
+const profileLinksHtml = (data.profile.links || [])
+  .map((l) => linkHtml(l.label, l.url, "pill-link"))
+  .join("\n            ");
+
+// About
+const aboutHtml = (data.about || []).map((html) => `<p>${html}</p>`).join("\n          ");
+
+// Contact
+let contactHtml = "";
+if (data.contact) {
+  const parts = [];
+  if (data.contact.office) parts.push(`<span>${esc(data.contact.office)}</span>`);
+  if (data.contact.phone) parts.push(`<span>Tel: ${esc(data.contact.phone)}</span>`);
+  if (data.contact.email) {
+    parts.push(`<span>Email: ${linkHtml(data.contact.email, "mailto:" + data.contact.email)}</span>`);
+  }
+  contactHtml = `<strong>Contact</strong>\n          <div class="contact-lines">${parts.join("")}</div>`;
+}
+
+// Publications grouped by year
+const pubs = data.publications || [];
+const pubGroups = [];
+const seenYears = new Map();
+for (const pub of pubs) {
+  const y = pub.year || "Other";
+  if (!seenYears.has(y)) {
+    const arr = [];
+    seenYears.set(y, arr);
+    pubGroups.push({ year: y, items: arr });
+  }
+  seenYears.get(y).push(pub);
+}
+
+const pubsNoteHtml = data.publicationsNoteHtml
+  ? `Showing ${pubs.length} of ${pubs.length} publications · ${data.publicationsNoteHtml}`
+  : `Showing ${pubs.length} of ${pubs.length} publications`;
+
+const pubsHtml = pubGroups
+  .map((group) => {
+    const cards = group.items
+      .map((pub) => {
+        const idSpan = pub.id ? `<span class="pub-id">[${esc(pub.id)}]</span>` : "";
+        const titleInner = pub.titleHtml ? pub.titleHtml : esc(pub.title);
+        const badge = pub.type
+          ? `<span class="badge badge-${esc(pub.type.toLowerCase())}">${esc(pub.type)}</span>`
+          : "";
+        const authors = pub.authors ? `<p class="pub-authors">${esc(pub.authors)}</p>` : "";
+        const venue = pub.venue ? `<p class="pub-venue">${esc(pub.venue)}</p>` : "";
+        const details = pub.description
+          ? `<details class="pub-details"><summary>Summary</summary><p>${esc(pub.description)}</p></details>`
+          : "";
+        const links =
+          pub.links && pub.links.length
+            ? `<div class="pub-links">${pub.links.map((l) => linkHtml(l.label, l.url, "inline-link")).join("")}</div>`
+            : "";
+        return `<article class="pub-item">
+              <div class="pub-top"><h4 class="pub-title">${idSpan}<span>${titleInner}</span></h4>${badge}</div>
+              ${authors}${venue}${details}${links}
+            </article>`;
+      })
+      .join("\n            ");
+    return `<div class="year-group">
+            <h3 class="year-heading">${esc(group.year)}</h3>
+            ${cards}
+          </div>`;
+  })
+  .join("\n          ");
+
+// Manuscripts & Notes
+const msNote = (data.manuscripts && data.manuscripts.note) || "";
+const msHtml = ((data.manuscripts && data.manuscripts.groups) || [])
+  .map((group) => {
+    if (!group.items || !group.items.length) {
+      return `<div class="sup-group">
+            <h3 class="sub-heading">${esc(group.heading)}</h3>
+            <p class="empty-note">Nothing posted yet.</p>
+          </div>`;
+    }
+    const items = group.items
+      .map((item) => {
+        const meta = item.meta ? `<span class="sup-meta">${esc(item.meta)}</span>` : "";
+        const desc = item.descriptionHtml
+          ? `<p class="sup-details">${item.descriptionHtml}</p>`
+          : item.description
+            ? `<p class="sup-details">${esc(item.description)}</p>`
+            : "";
+        const links =
+          item.links && item.links.length
+            ? `<div class="pub-links">${item.links.map((l) => linkHtml(l.label, l.url, "inline-link")).join("")}</div>`
+            : "";
+        return `<li class="sup-item">
+              <div class="sup-head"><strong>${esc(item.title)}</strong>${meta}</div>
+              ${desc}${links}
+            </li>`;
+      })
+      .join("\n            ");
+    return `<div class="sup-group">
+            <h3 class="sub-heading">${esc(group.heading)}</h3>
+            <ul class="sup-list">${items}</ul>
+          </div>`;
+  })
+  .join("\n          ");
+
+// Supervisions
+function renderSupGroup(heading, people) {
+  if (!people || !people.length) return "";
+  const items = people
+    .map((p) => {
+      const meta = [p.role, p.period].filter(Boolean).join(" · ");
+      const details = p.details ? `<p class="sup-details">${esc(p.details)}</p>` : "";
+      return `<li class="sup-item">
+              <div class="sup-head"><strong>${esc(p.name)}</strong><span class="sup-meta">${esc(meta)}</span></div>
+              ${details}
+            </li>`;
+    })
+    .join("\n            ");
+  return `<div class="sup-group">
+            <h3 class="sub-heading">${esc(heading)}</h3>
+            <ul class="sup-list">${items}</ul>
+          </div>`;
+}
+const supHtml = [
+  renderSupGroup("Current", data.supervisions && data.supervisions.current),
+  renderSupGroup("Former", data.supervisions && data.supervisions.alumni),
+]
+  .filter(Boolean)
+  .join("\n          ");
+
+// Talks
+const talksHtml = (data.talks || [])
+  .map((talk) => {
+    const meta = [talk.event, talk.location].filter(Boolean).join(" · ");
+    return `<article class="row-item">
+            <div class="row-date">${esc(talk.date || "")}</div>
+            <div class="row-body">
+              <h3 class="row-title">${esc(talk.title)}</h3>
+              ${meta ? `<p class="row-meta">${esc(meta)}</p>` : ""}
+            </div>
+          </article>`;
+  })
+  .join("\n          ");
+
+// Service
+const serviceHtml = (data.serviceHtml || []).map((html) => `<p>${html}</p>`).join("\n          ");
+
+// Footer
+const footerText =
+  data.profile.name + (data.lastUpdated ? " · Last updated " + data.lastUpdated : "");
+
+// JSON-LD Person schema
+const dblpLink = (data.profile.links || []).find((l) => l.label === "DBLP");
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: data.profile.name,
+  alternateName: data.profile.publishingName || undefined,
+  jobTitle: data.profile.title,
+  url: "https://msramanujan.github.io/",
+  image: "https://msramanujan.github.io/" + data.profile.photo,
+  email: data.contact && data.contact.email ? "mailto:" + data.contact.email : undefined,
+  affiliation: {
+    "@type": "Organization",
+    name: "Department of Computer Science, University of Warwick",
+    url: "https://warwick.ac.uk/fac/sci/dcs/",
+  },
+  sameAs: dblpLink ? [dblpLink.url] : undefined,
+};
+
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(data.profile.name + (data.profile.publishingName ? " (" + data.profile.publishingName + ")" : ""))}</title>
+  <meta
+    name="description"
+    content="Academic homepage of Ramanujan Sridharan (M. S. Ramanujan), Associate Professor in the Department of Computer Science at the University of Warwick. Publications, working manuscripts, supervisions, talks, and professional service."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://msramanujan.github.io/" />
+  <meta property="og:title" content="Ramanujan Sridharan (M. S. Ramanujan)" />
+  <meta property="og:description" content="Associate Professor, Department of Computer Science, University of Warwick." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://msramanujan.github.io/" />
+  <meta property="og:image" content="https://msramanujan.github.io/${esc(data.profile.photo)}" />
+  <script type="application/ld+json">${JSON.stringify(personSchema)}</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header" id="top">
+      <div class="header-main">
+        <div class="photo-wrap">
+          <img
+            id="profile-photo"
+            src="${esc(data.profile.photo)}"
+            alt="${esc(data.profile.photoAlt || data.profile.name)}"
+            loading="eager"
+          />
+        </div>
+        <div class="identity">
+          <h1 id="profile-name">${esc(data.profile.name)}</h1>
+          <p class="subtitle" id="profile-title">${esc(data.profile.title)}</p>
+          <p class="affiliation" id="profile-affiliation">${data.profile.affiliationHtml}</p>
+          <nav class="quick-links" id="profile-links" aria-label="Profile links">
+            ${profileLinksHtml}
+          </nav>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="Page sections">
+        <a href="#about">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#manuscripts">Manuscripts &amp; Notes</a>
+        <a href="#supervisions">Supervisions</a>
+        <a href="#talks">Talks</a>
+        <a href="#service">Service</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" class="section">
+        <h2>About</h2>
+        <div id="about-content" class="prose">
+          ${aboutHtml}
+        </div>
+        <div id="contact-content" class="contact-card">
+          ${contactHtml}
+        </div>
+      </section>
+
+      <section id="publications" class="section">
+        <div class="section-head">
+          <h2>Publications</h2>
+          <div class="pub-controls">
+            <input
+              type="search"
+              id="pub-search"
+              class="search-input"
+              placeholder="Filter by title, author, venue…"
+              aria-label="Filter publications"
+            />
+            <div class="filter-group" id="pub-filters" role="group" aria-label="Filter publications by type"></div>
+          </div>
+        </div>
+        <p class="section-note" id="pub-note">${pubsNoteHtml}</p>
+        <div id="publications-list" class="item-list">
+          ${pubsHtml}
+        </div>
+      </section>
+
+      <section id="manuscripts" class="section">
+        <h2>Manuscripts &amp; Notes</h2>
+        <p class="section-note" id="manuscripts-note">${esc(msNote)}</p>
+        <div id="manuscripts-list" class="manuscripts-stack">
+          ${msHtml}
+        </div>
+      </section>
+
+      <section id="supervisions" class="section">
+        <h2>Supervisions</h2>
+        <div id="supervisions-list" class="supervisions-grid">
+          ${supHtml}
+        </div>
+      </section>
+
+      <section id="talks" class="section">
+        <h2>Selected Talks</h2>
+        <div id="talks-list" class="item-list compact">
+          ${talksHtml}
+        </div>
+      </section>
+
+      <section id="service" class="section">
+        <h2>Professional Service</h2>
+        <div id="service-content" class="prose">
+          ${serviceHtml}
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-text">${esc(footerText)}</p>
+    </footer>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+`;
+
+fs.writeFileSync(path.join(root, "index.html"), html, "utf8");
+console.log(`Pre-rendered index.html (${Buffer.byteLength(html, "utf8")} bytes, ${pubs.length} publications)`);
