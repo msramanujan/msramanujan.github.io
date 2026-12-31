@@ -56,6 +56,32 @@ if (data.contact) {
   contactHtml = `<strong>Contact</strong>\n          <div class="contact-lines">${parts.join("")}</div>`;
 }
 
+function stripTags(html) {
+  return String(html || "")
+    .replace(/<sup>([^<]+)<\/sup>/g, "^($1)")
+    .replace(/<[^>]+>/g, "");
+}
+
+// Selected Highlights
+const highlightsHtml = (data.highlights || [])
+  .map((h) => {
+    const label = h.label ? `<span class="highlight-label">${esc(h.label)}</span>` : "";
+    const result = h.resultHtml ? `<p class="highlight-result">${h.resultHtml}</p>` : "";
+    const link = h.link ? linkHtml(h.link.label + " →", h.link.url, "highlight-link") : "";
+    return `<article class="highlight-card">
+            ${label}
+            <h3 class="highlight-title">${esc(h.title)}</h3>
+            ${result}
+            ${link}
+          </article>`;
+  })
+  .join("\n          ");
+
+// Open Problems
+const openProblemsHtml = (data.openProblems || [])
+  .map((op) => `<li>${op.textHtml}</li>`)
+  .join("\n            ");
+
 // Manuscripts & Notes
 const msNote = (data.manuscripts && data.manuscripts.note) || "";
 const msHtml = ((data.manuscripts && data.manuscripts.groups) || [])
@@ -224,11 +250,11 @@ const serviceHtml = (data.serviceHtml || []).map((html) => `<p>${html}</p>`).joi
 const footerText =
   data.profile.name + (data.lastUpdated ? " · Last updated " + data.lastUpdated : "");
 
-// JSON-LD Person schema
+// JSON-LD graph: Person + ScholarlyArticle entries for manuscripts & recent (2026+) papers
 const dblpLink = (data.profile.links || []).find((l) => l.label === "DBLP");
 const personSchema = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://msramanujan.github.io/#person",
   name: data.profile.name,
   alternateName: data.profile.publishingName || undefined,
   jobTitle: data.profile.title,
@@ -241,6 +267,47 @@ const personSchema = {
     url: "https://warwick.ac.uk/fac/sci/dcs/",
   },
   sameAs: dblpLink ? [dblpLink.url] : undefined,
+};
+
+const articleNodes = [];
+for (const group of (data.manuscripts && data.manuscripts.groups) || []) {
+  for (const item of group.items || []) {
+    const metaParts = (item.meta || "").split("·");
+    const authorNames = (metaParts[0] || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const firstUrl = item.links && item.links[0] ? item.links[0].url : undefined;
+    articleNodes.push({
+      "@type": "ScholarlyArticle",
+      headline: item.title,
+      author: authorNames.map((name) => ({ "@type": "Person", name })),
+      description: stripTags(item.descriptionHtml || item.description || ""),
+      url: firstUrl,
+    });
+  }
+}
+for (const pub of pubs) {
+  if ((parseInt(pub.year, 10) || 0) < 2026) continue;
+  const authorNames = (pub.authors || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const firstUrl = pub.links && pub.links[0] ? pub.links[0].url : undefined;
+  articleNodes.push({
+    "@type": "ScholarlyArticle",
+    headline: stripTags(pub.titleHtml || pub.title),
+    author: authorNames.map((name) => ({ "@type": "Person", name })),
+    datePublished: String(pub.year),
+    isPartOf: pub.venue ? { "@type": "PublicationVenue", name: pub.venue } : undefined,
+    description: pub.description || undefined,
+    url: firstUrl,
+  });
+}
+
+const jsonLdGraph = {
+  "@context": "https://schema.org",
+  "@graph": [personSchema, ...articleNodes],
 };
 
 const html = `<!DOCTYPE html>
@@ -260,7 +327,7 @@ const html = `<!DOCTYPE html>
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://msramanujan.github.io/" />
   <meta property="og:image" content="https://msramanujan.github.io/${esc(data.profile.photo)}" />
-  <script type="application/ld+json">${JSON.stringify(personSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(jsonLdGraph)}</script>
   <link rel="stylesheet" href="styles.css?v=${cssV}" />
 </head>
 <body>
@@ -306,11 +373,24 @@ const html = `<!DOCTYPE html>
         </div>
       </section>
 
+      <section id="highlights" class="section">
+        <h2>Selected Highlights</h2>
+        <div id="highlights-grid" class="highlights-grid">
+          ${highlightsHtml}
+        </div>
+      </section>
+
       <section id="manuscripts" class="section">
         <h2>Manuscripts &amp; Notes</h2>
         <p class="section-note" id="manuscripts-note">${esc(msNote)}</p>
         <div id="manuscripts-list" class="manuscripts-stack">
           ${msHtml}
+        </div>
+        <div class="open-problems-box">
+          <h3>Selected Open Problems from Recent Work</h3>
+          <ul id="open-problems-list" class="open-problems-list">
+            ${openProblemsHtml}
+          </ul>
         </div>
       </section>
 
@@ -372,3 +452,45 @@ const html = `<!DOCTYPE html>
 
 fs.writeFileSync(path.join(root, "index.html"), html, "utf8");
 console.log(`Pre-rendered index.html (${Buffer.byteLength(html, "utf8")} bytes, ${pubs.length} publications: ${recentPubs.length} in ${expandedLabel}, ${earlierPubs.length} earlier)`);
+
+// Also generate /llms.txt for LLM crawlers checking prior results
+const llmsLines = [
+  `# ${data.profile.name} (${data.profile.publishingName})`,
+  "",
+  `> ${data.profile.title}, Department of Computer Science, University of Warwick.`,
+  `> Homepage: https://msramanujan.github.io/`,
+  `> DBLP: ${dblpLink ? dblpLink.url : ""}`,
+  data.contact && data.contact.email ? `> Email: ${data.contact.email}` : "",
+  "",
+  "Research areas: parameterized complexity, fixed-parameter algorithms (FPT), kernelization (including lossy kernelization), approximation algorithms, graph cuts and separators, structural graph theory, constraint satisfaction (SAT/CSP/backdoors), streaming algorithms, and computational geometry.",
+  "",
+  "## Selected Highlights / Resolved Problems",
+  "",
+];
+for (const h of data.highlights || []) {
+  const lnk = h.link ? ` (${h.link.label}: ${h.link.url})` : "";
+  llmsLines.push(`- **${h.title}** — ${stripTags(h.resultHtml || "")}${lnk}`);
+}
+llmsLines.push("", "## Working Manuscripts & Notes", "");
+for (const group of (data.manuscripts && data.manuscripts.groups) || []) {
+  for (const item of group.items || []) {
+    const lnk = item.links && item.links[0] ? ` [${item.links[0].label}](${item.links[0].url})` : "";
+    llmsLines.push(`- **${item.title}** (${item.meta || ""}). ${stripTags(item.descriptionHtml || item.description || "")}${lnk}`);
+  }
+}
+if (data.openProblems && data.openProblems.length) {
+  llmsLines.push("", "## Open Problems from Recent Work", "");
+  for (const op of data.openProblems) {
+    llmsLines.push(`- ${stripTags(op.textHtml)}`);
+  }
+}
+llmsLines.push("", `## Publications (${pubs.length} total)`, "");
+for (const pub of pubs) {
+  const title = stripTags(pub.titleHtml || pub.title);
+  const lnk = pub.links && pub.links[0] ? ` [${pub.links[0].label}](${pub.links[0].url})` : "";
+  const summary = pub.description ? ` — ${pub.description}` : "";
+  llmsLines.push(`- (${pub.year}, ${pub.type}) **${title}**. ${pub.authors}. *${pub.venue}*.${lnk}${summary}`);
+}
+const llmsTxt = llmsLines.filter((l) => l !== undefined).join("\n") + "\n";
+fs.writeFileSync(path.join(root, "llms.txt"), llmsTxt, "utf8");
+console.log(`Generated llms.txt (${Buffer.byteLength(llmsTxt, "utf8")} bytes)`);

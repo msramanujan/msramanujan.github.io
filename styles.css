@@ -231,6 +231,112 @@ a:hover {
   color: var(--muted);
 }
 
+/* Highlights strip */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+.highlight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.highlight-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.highlight-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.highlight-result {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.highlight-link {
+  margin-top: 0.25rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+/* Open problems box */
+.open-problems-box {
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.15rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.open-problems-box h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.open-problems-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+}
+
+.open-problems-list li {
+  margin-bottom: 0.45rem;
+}
+
+.open-problems-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Copy BibTeX button */
+.copy-bib-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.copy-bib-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.copy-bib-btn.copied {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--accent);
+}
+
 /* Filters */
 .pub-controls {
   display: flex;
@@ -604,6 +710,7 @@ a:hover {
   .section-nav,
   .pub-controls,
   .topic-chips,
+  .copy-bib-btn,
   .earlier-toggle > summary {
     display: none;
   }

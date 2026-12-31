@@ -29,6 +29,46 @@ window.SITE_DATA = {
     email: "r.maadapuzhi-sridharan@warwick.ac.uk",
   },
 
+  // Compact highlight cards shown right below About (and featured in llms.txt).
+  highlights: [
+    {
+      label: "DFVS · Upper bound",
+      title: "Directed Feedback Vertex Set breaks the k! barrier",
+      resultHtml: "2<sup>O(k(1 + log* k))</sup>(n + m) time, polynomial space using elementary separators.",
+      link: { label: "arXiv:2612.23251", url: "https://arxiv.org/abs/2612.23251v1" },
+    },
+    {
+      label: "DFVS · Lower bound",
+      title: "Directed Feedback Vertex Set has no polynomial kernel",
+      resultHtml: "WK[1]-hard; no polynomial compression unless NP ⊆ coNP/poly, even on bounded-degree bipartite oriented graphs.",
+      link: { label: "arXiv:2612.15451", url: "https://arxiv.org/abs/2612.15451" },
+    },
+    {
+      label: "Connectivity · SODA 2026",
+      title: "Augmenting to 4-vertex connectivity is FPT",
+      resultHtml: "Settles the fixed-parameter tractability of 4-vertex-connectivity augmentation.",
+      link: { label: "DBLP", url: "https://dblp.org/db/conf/soda/soda2026.html#conf/soda/Carmesin026" },
+    },
+    {
+      label: "Cuts · SODA 2027",
+      title: "Important cuts with logical constraints",
+      resultHtml: "Boundedness and meta-theorem for constrained maximal source sides in Eulerian digraphs.",
+      link: { label: "arXiv:2611.19368", url: "https://arxiv.org/abs/2611.19368" },
+    },
+  ],
+
+  openProblems: [
+    {
+      textHtml: "<strong>Single-exponential DFVS:</strong> Can the 2<sup>O(k(1 + log* k))</sup>(n + m) running time for Directed Feedback Vertex Set (<a href=\"https://arxiv.org/abs/2612.23251v1\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2612.23251</a>) be improved to single-exponential 2<sup>O(k)</sup>(n + m)?",
+    },
+    {
+      textHtml: "<strong>Directed disjoint shortest paths:</strong> Can the n<sup>O(k log k)</sup> sketch for k terminal pairs (<a href=\"https://arxiv.org/abs/2611.36548\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2611.36548</a>) be improved to XP with a linear exponent n<sup>O(k)</sup>, or FPT?",
+    },
+    {
+      textHtml: "<strong>Euclidean edge-reweighting:</strong> What is the optimal dependence on k for making a shortest-path metric Euclidean by reweighting at most k edges (<a href=\"https://arxiv.org/abs/2611.37591\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv:2611.37591</a>)?",
+    },
+  ],
+
   about: [
     'I am an associate professor in the <a href="https://warwick.ac.uk/fac/sci/dcs/">Department of Computer Science</a> at the <a href="https://warwick.ac.uk/">University of Warwick</a>. I am affiliated with the <a href="https://warwick.ac.uk/fac/sci/dcs/research/focs/">Theory and Foundations Group</a>, the <a href="https://warwick.ac.uk/fac/cross_fac/dimap/">Centre for Discrete Mathematics and its Applications (DIMAP)</a>, and the <a href="http://wmlg.io/">Warwick Machine Learning Group</a>. I organise the <a href="https://warwick.ac.uk/fac/cross_fac/dimap/seminars">DIMAP Seminar</a>, which regularly hosts talks by leading researchers in Theoretical Computer Science and Discrete Mathematics.',
     "My primary research interests lie in the design of algorithms for NP-hard combinatorial optimization problems, often via the development of new graph-theoretic tools in combination with classical optimization techniques. My current research goals include developing new mathematical models for the analysis of preprocessing algorithms, fixed-parameter and approximation algorithms, streaming algorithms, applications of structural graph theory in the design of faster algorithms for constraint satisfaction, and combinatorial testing of software systems.",

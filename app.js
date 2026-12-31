@@ -19,6 +19,58 @@
     return a;
   }
 
+  function makeBibKey(title, authors, year) {
+    const first = (authors || "ramanujan").split(",")[0].trim().split(/\s+/).pop() || "ramanujan";
+    const cleanAuthor = first.replace(/[^a-zA-Z]/g, "").toLowerCase();
+    const word = (title || "paper").replace(/[^a-zA-Z0-9\s]/g, "").trim().split(/\s+/)[0] || "paper";
+    return cleanAuthor + (year || "") + word.toLowerCase();
+  }
+
+  function buildBibtex(opts) {
+    const key = makeBibKey(opts.title, opts.authors, opts.year);
+    const lines = [
+      "@" + opts.entryType + "{" + key + ",",
+      "  title = {" + opts.title + "},",
+    ];
+    if (opts.authors) lines.push("  author = {" + opts.authors.replace(/,\s*/g, " and ") + "},");
+    if (opts.venueField && opts.venue) lines.push("  " + opts.venueField + " = {" + opts.venue + "},");
+    if (opts.year) lines.push("  year = {" + opts.year + "},");
+    if (opts.eprint) {
+      lines.push("  eprint = {" + opts.eprint + "},");
+      lines.push("  archivePrefix = {arXiv},");
+    }
+    if (opts.url) lines.push("  url = {" + opts.url + "},");
+    lines.push("}");
+    return lines.join("\n");
+  }
+
+  function makeCopyBibButton(bib) {
+    const btn = el("button", "copy-bib-btn", "Copy BibTeX");
+    btn.type = "button";
+    btn.addEventListener("click", function () {
+      const done = function () {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = "Copy BibTeX";
+          btn.classList.remove("copied");
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(bib).then(done).catch(done);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = bib;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+    return btn;
+  }
+
   // Header & profile
   document.title =
     data.profile.name +
@@ -74,6 +126,26 @@
     contactContainer.style.display = "none";
   }
 
+  // Selected Highlights
+  const highlightsContainer = document.getElementById("highlights-grid");
+  if (highlightsContainer) {
+    highlightsContainer.innerHTML = "";
+    (data.highlights || []).forEach(function (h) {
+      const card = el("article", "highlight-card");
+      if (h.label) card.appendChild(el("span", "highlight-label", h.label));
+      card.appendChild(el("h3", "highlight-title", h.title));
+      if (h.resultHtml) {
+        const p = el("p", "highlight-result");
+        p.innerHTML = h.resultHtml;
+        card.appendChild(p);
+      }
+      if (h.link) {
+        card.appendChild(safeLink(h.link.label + " →", h.link.url, "highlight-link"));
+      }
+      highlightsContainer.appendChild(card);
+    });
+  }
+
   // Manuscripts & Notes
   const msNote = document.getElementById("manuscripts-note");
   const msList = document.getElementById("manuscripts-list");
@@ -106,18 +178,52 @@
           } else if (item.description) {
             li.appendChild(el("p", "sup-details", item.description));
           }
+          const linkRow = el("div", "pub-links");
           if (item.links && item.links.length) {
-            const linkRow = el("div", "pub-links");
             item.links.forEach(function (l) {
               linkRow.appendChild(safeLink(l.label, l.url, "inline-link"));
             });
-            li.appendChild(linkRow);
           }
+          const metaParts = (item.meta || "").split("·");
+          const authors = metaParts[0] ? metaParts[0].trim() : "";
+          const dateStr = metaParts[1] ? metaParts[1].trim() : "";
+          const yrMatch = dateStr.match(/\d{4}/);
+          const yr = yrMatch ? yrMatch[0] : "";
+          const arxivLink = (item.links || []).find(function (l) {
+            return /arxiv\.org\/abs\//.test(l.url);
+          });
+          const eprint = arxivLink
+            ? arxivLink.url.replace(/^.*arxiv\.org\/abs\//, "")
+            : "";
+          linkRow.appendChild(
+            makeCopyBibButton(
+              buildBibtex({
+                entryType: "misc",
+                title: item.title,
+                authors: authors,
+                year: yr,
+                eprint: eprint,
+                url: arxivLink ? arxivLink.url : "",
+              })
+            )
+          );
+          li.appendChild(linkRow);
           list.appendChild(li);
         });
         col.appendChild(list);
       }
       msList.appendChild(col);
+    });
+  }
+
+  // Open Problems
+  const opContainer = document.getElementById("open-problems-list");
+  if (opContainer && data.openProblems && data.openProblems.length) {
+    opContainer.innerHTML = "";
+    data.openProblems.forEach(function (op) {
+      const li = document.createElement("li");
+      li.innerHTML = op.textHtml;
+      opContainer.appendChild(li);
     });
   }
 
@@ -207,11 +313,31 @@
         card.appendChild(details);
       }
 
+      const linkRow = el("div", "pub-links");
       if (pub.links && pub.links.length) {
-        const linkRow = el("div", "pub-links");
         pub.links.forEach(function (l) {
           linkRow.appendChild(safeLink(l.label, l.url, "inline-link"));
         });
+      }
+      if (parseInt(pub.year, 10) >= 2024) {
+        const plainTitle = pub.title || (pub.titleHtml || "").replace(/<[^>]+>/g, "");
+        const firstUrl = pub.links && pub.links[0] ? pub.links[0].url : "";
+        const isJour = pub.type === "Journal";
+        linkRow.appendChild(
+          makeCopyBibButton(
+            buildBibtex({
+              entryType: isJour ? "article" : "inproceedings",
+              title: plainTitle,
+              authors: pub.authors,
+              venueField: isJour ? "journal" : "booktitle",
+              venue: pub.venue,
+              year: pub.year,
+              url: firstUrl,
+            })
+          )
+        );
+      }
+      if (linkRow.children.length) {
         card.appendChild(linkRow);
       }
 
